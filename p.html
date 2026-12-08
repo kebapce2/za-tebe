@@ -10,6 +10,26 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&display=swap">
+<script>
+/* All 11 cards land here. Each new card she scans gets the next prank; the 11th new card she scans
+   is sent to the real page, whatever its number. Progress is kept on her phone (localStorage). */
+(function(){
+  var CODES=['r7mq','x2kd','p9fw','h4zt','c8nv','m3jy','w6eb','t5ua','g2sx','k9hr','v4lp'],
+      ORDER=[1,2,5,7,4,8,6,3,9,10],
+      FIX={r7mq:1,x2kd:2,p9fw:3,h4zt:4,c8nv:5,m3jy:6,w6eb:7,t5ua:8,g2sx:9,k9hr:10,v4lp:'real'};
+  var q=new URLSearchParams(location.search),k=(q.get('k')||'').toLowerCase(),s=null,m={},g;
+  try{localStorage.setItem('zt_t','1');localStorage.removeItem('zt_t');s=localStorage}catch(e){}
+  if(q.has('reset')){if(s){s.removeItem('zt_map');s.removeItem('zt_found')}window.__reset=true;return}
+  if(s){try{m=JSON.parse(s.getItem('zt_map')||'{}')||{}}catch(e){m={}}}
+  if(s&&CODES.indexOf(k)>=0){
+    if(!(k in m)){var used=[],nx=null,c,i;for(c in m)used.push(m[c]);for(i=0;i<ORDER.length;i++){if(used.indexOf(ORDER[i])<0){nx=ORDER[i];break}}
+      m[k]=nx===null?'real':nx;try{s.setItem('zt_map',JSON.stringify(m))}catch(e){}}
+    g=m[k];
+  }else g=FIX[k]||1;
+  if(g==='real'){location.replace('./');return}
+  window.__gag=g;window.__map=s?m:null;
+})();
+</script>
 <style>
 /* Ten decoy pages for a QR treasure hunt. Same night palette, lights and gift as the real page,
    so each one looks like "the one" until its prank plays out. Every prank has its own SFX (Web Audio). */
@@ -201,11 +221,13 @@ document.addEventListener('visibilitychange',()=>{if(AC)(document.hidden?AC.susp
 const KEY='zt_found';
 function found(){try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
 function verdict(id,title,line){
-  const f=found();if(!f.includes(id))f.push(id);try{localStorage.setItem(KEY,JSON.stringify(f))}catch(e){}
-  const n=Math.min(10,f.length),card=document.createElement('section');card.className='verdict';
+  const mp=window.__map;let n;
+  if(mp)n=Object.values(mp).filter(v=>v!=='real').length;
+  else{const f=found();if(!f.includes(id))f.push(id);try{localStorage.setItem(KEY,JSON.stringify(f))}catch(e){}n=f.length}
+  n=Math.min(10,n);const card=document.createElement('section');card.className='verdict';
   card.innerHTML=`<p class="h g">${title}</p><p class="t">${line}</p>
     <div class="tally" role="img" aria-label="Пронајдени ${n} од 10">${Array.from({length:10},(_,i)=>`<svg viewBox="0 0 40 36"><path d="${HEART}" ${i<n?'fill="#ff6fa6"':'fill="none" stroke="rgba(255,213,138,.55)" stroke-width="2"'}/></svg>`).join('')}</div>
-    <p class="vsm">${n>=10?'Ги најде сите 10 лажни! Остана уште само вистинскиот.':`Пронајде ${n} од 10 лажни QR-⁠кодови. Вистинскиот е уште скриен…`}</p>
+    <p class="vsm">${n>=10?(mp?'Ги најде сите 10 лажни! Остана уште еден QR-⁠код — тој е вистинскиот.':'Ги најде сите 10 лажни! Остана уште само вистинскиот.'):`Пронајде ${n} од 10 лажни QR-⁠кодови. Вистинскиот е уште скриен…`}</p>
     <p class="next">Побарај друг QR-⁠код</p>
     <button class="btn ghost" type="button">Пробај пак</button>`;
   st.appendChild(card);$('button',card).onclick=()=>location.reload();S.ding(91);
@@ -537,10 +559,9 @@ function g10(){
 /* which prank this QR opens */
 const GAGS={1:['Имам торта само за тебе…','Запали ги свеќичките',g1],2:['Те чека една наша слика…','Покажи ја',g2],3:['Пред подарокот, мал тест…','Почни',g3],4:['Имам нешто само за тебе…','Отвори го подарокот',g4],5:['Еве го изненадувањето…','Вчитај',g5],
   6:['Подготвена ли си?','Да!',g6],7:['Изгребај и освои подарок…','Земи гребенка',g7],8:['Еве едно колаче за тебе…','Земи го',g8],9:['Колку ме сакаш?','Да измериме',g9],10:['Заврти и освои изненадување…','Ајде',g10]};
-const MAP={r7mq:1,x2kd:2,p9fw:3,h4zt:4,c8nv:5,m3jy:6,w6eb:7,t5ua:8,g2sx:9,k9hr:10};
-const id=MAP[(new URLSearchParams(location.search).get('k')||'').toLowerCase()]||1;
-const[ih,bt,run]=GAGS[id];
-$('#ih').textContent=ih;$('#go').textContent=bt;
+if(window.__reset){$('#ih').textContent='Ловот е ресетиран.';$('#go').classList.add('hide');$('.small').textContent='Следните 10 нови QR-⁠кодови ќе бидат лажни, а 11-тиот вистинскиот.'}
+const[ih,bt,run]=GAGS[window.__gag]||GAGS[1];
+if(!window.__reset){$('#ih').textContent=ih;$('#go').textContent=bt}
 $('#go').addEventListener('click',()=>{initAudio();S.pop();const[x,y]=pt($('.gift'),.45);sparks(x,y,20);puffs(x,y,24,PINK,{sp:160,up:120,r:[20,40],g:[60,120],life:[1.4,2.2],a:.5});
   setTimeout(()=>{$('#intro').classList.add('hide');st.classList.remove('hide');snd.classList.add('on');run()},500)},{once:true});
 }
