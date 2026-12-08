@@ -14,9 +14,9 @@
 /* All 11 cards land here. Each new card she scans gets the next prank; the 11th new card she scans
    is sent to the real page, whatever its number. Progress is kept on her phone (localStorage). */
 (function(){
-  var CODES=['r7mq','x2kd','p9fw','h4zt','c8nv','m3jy','w6eb','t5ua','g2sx','k9hr','v4lp'],
-      ORDER=[1,2,5,7,4,8,6,3,9,10],
-      FIX={r7mq:1,x2kd:2,p9fw:3,h4zt:4,c8nv:5,m3jy:6,w6eb:7,t5ua:8,g2sx:9,k9hr:10,v4lp:'real'};
+  var CODES=['r7mq','x2kd','p9fw','h4zt','c8nv','m3jy','w6eb','t5ua','g2sx','k9hr','v4lp','n3qa','b8xe','z5ko','f2tj','y7wm','d4hu','s6pz','q9cv'],
+      ORDER=[1,11,2,14,5,12,7,16,4,13,8,15,6,18,3,17,9,10],
+      FIX={r7mq:1,x2kd:2,p9fw:3,h4zt:4,c8nv:5,m3jy:6,w6eb:7,t5ua:8,g2sx:9,k9hr:10,v4lp:'real',n3qa:11,b8xe:12,z5ko:13,f2tj:14,y7wm:15,d4hu:16,s6pz:17,q9cv:18};
   var q=new URLSearchParams(location.search),k=(q.get('k')||'').toLowerCase(),s=null,m={},g;
   try{localStorage.setItem('zt_t','1');localStorage.removeItem('zt_t');s=localStorage}catch(e){}
   if(q.has('reset')){if(s){s.removeItem('zt_map');s.removeItem('zt_found')}window.__reset=true;return}
@@ -211,6 +211,27 @@ const S={
     o.connect(f);f.connect(g);g.connect(bus);o.start(t+d);o.stop(t+d+l+.05)})},
   scratch(){if(!AC)return null;const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=nbuf();s.loop=true;f.type='bandpass';f.frequency.value=2600;f.Q.value=.9;g.gain.value=0;s.connect(f);f.connect(g);g.connect(bus);s.start();
     return{set(v){g.gain.setTargetAtTime(v*.3,AC.currentTime,.03)},stop(){g.gain.setTargetAtTime(0,AC.currentTime,.03);s.stop(AC.currentTime+.2)}}},
+  creak(){if(!AC)return;const t=now(),o=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();o.type='sawtooth';o.frequency.setValueAtTime(70,t);o.frequency.linearRampToValueAtTime(115,t+1.1);
+    l.frequency.value=13;lg.gain.value=25;l.connect(lg);lg.connect(o.frequency);f.type='bandpass';f.Q.value=3;f.frequency.setValueAtTime(700,t);f.frequency.linearRampToValueAtTime(1300,t+1.1);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.28,t+.1);g.gain.exponentialRampToValueAtTime(.0001,t+1.2);o.connect(f);f.connect(g);g.connect(bus);o.start(t);l.start(t);o.stop(t+1.25);l.stop(t+1.25)},
+  squeak(){const t=now(),o=osc('sine',1100,1100,t,.3,.2);if(!o)return;o.frequency.cancelScheduledValues(t);o.frequency.setValueAtTime(1100,t);o.frequency.linearRampToValueAtTime(1900,t+.08);o.frequency.linearRampToValueAtTime(1300,t+.28)},
+  purr(d=1.4){if(!AC)return;const t=now(),s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain(),am=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();s.buffer=nbuf();f.type='lowpass';f.frequency.value=260;
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.6,t+.2);g.gain.setValueAtTime(.6,t+d-.3);g.gain.exponentialRampToValueAtTime(.0001,t+d);am.gain.value=.5;l.frequency.value=24;lg.gain.value=.5;l.connect(lg);lg.connect(am.gain);
+    s.connect(f);f.connect(am);am.connect(g);g.connect(bus);s.start(t,Math.random());l.start(t);s.stop(t+d);l.stop(t+d)},
+  meow(){if(!AC)return;const t=now(),o=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain();o.type='sawtooth';o.frequency.setValueAtTime(480,t);o.frequency.linearRampToValueAtTime(760,t+.25);o.frequency.linearRampToValueAtTime(430,t+.7);
+    f.type='bandpass';f.Q.value=4;f.frequency.setValueAtTime(900,t);f.frequency.linearRampToValueAtTime(1700,t+.25);f.frequency.linearRampToValueAtTime(800,t+.7);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.4,t+.06);g.gain.exponentialRampToValueAtTime(.0001,t+.75);
+    o.connect(f);f.connect(g);g.connect(bus);o.start(t);o.stop(t+.8)},
+  hiss(){nz(now(),.7,'highpass',3000,5000,.4)},
+  applause(d=2){const t=now();for(let i=0;i<Math.round(d*35);i++)nz(t+R(0,d)*Math.sqrt(Math.random()),.03,'bandpass',R(900,2600),R(900,2600),R(.05,.18),1.2)},
+  ring(){const t=now();for(let i=0;i<12;i++){const f=i%2?1046:1318;osc('square',f,f,t+i*.07,.06,.07,.004)}},
+  busy(){const t=now();for(let i=0;i<3;i++)osc('sine',425,425,t+i*.45,.22,.15,.01)},
+  blip(){const f=R(520,900);osc('triangle',f,f*R(.9,1.15),now(),.05,.07,.005)},
+  siren(d=2){if(!AC)return;const t=now(),o=AC.createOscillator(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();o.type='triangle';o.frequency.value=850;l.frequency.value=1.6;lg.gain.value=300;l.connect(lg);lg.connect(o.frequency);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.1);g.gain.setValueAtTime(.12,t+d-.1);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(bus);o.start(t);l.start(t);o.stop(t+d);l.stop(t+d)},
+  beep(f=1000){osc('square',f,f,now(),.12,.09,.005)},
+  boom(){const t=now();nz(t,1.6,'lowpass',1500,60,.9,.7);osc('sine',90,28,t,1.2,.6,.01)},
+  pluck(m){const t=now(),f=hz(m);osc('triangle',f,f,t,.5,.16,.004);osc('sine',f*2,f*2,t,.25,.05,.004)},
+  key(i){const t=now(),f=700+i*45;osc('sine',f,f,t,.09,.12,.004);osc('sine',f*1.5,f*1.5,t,.09,.05,.004)},
   hum(){if(!AC)return null;const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain();o.type='sine';o2.type='triangle';g.gain.value=0;o.connect(g);o2.connect(g);g.connect(bus);o.start();o2.start();
     return{f(v,on){const t=AC.currentTime,fr=180+v*5;o.frequency.setTargetAtTime(fr,t,.05);o2.frequency.setTargetAtTime(fr/2,t,.05);g.gain.setTargetAtTime(v>.5?(on?.08:.035):0,t,.08)},stop(){const t=AC.currentTime;g.gain.setTargetAtTime(0,t,.04);o.stop(t+.3);o2.stop(t+.3)}}}
 };
@@ -218,16 +239,16 @@ snd.addEventListener('click',()=>{muted=!muted;snd.classList.toggle('muted',mute
 document.addEventListener('visibilitychange',()=>{if(AC)(document.hidden?AC.suspend():AC.resume()).catch(()=>{})});
 
 /* how many decoys she has found (kept on her phone) */
-const KEY='zt_found';
+const KEY='zt_found',TOTAL=18;
 function found(){try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
 function verdict(id,title,line){
   const mp=window.__map;let n;
   if(mp)n=Object.values(mp).filter(v=>v!=='real').length;
   else{const f=found();if(!f.includes(id))f.push(id);try{localStorage.setItem(KEY,JSON.stringify(f))}catch(e){}n=f.length}
-  n=Math.min(10,n);const card=document.createElement('section');card.className='verdict';
+  n=Math.min(TOTAL,n);const card=document.createElement('section');card.className='verdict';
   card.innerHTML=`<p class="h g">${title}</p><p class="t">${line}</p>
-    <div class="tally" role="img" aria-label="Пронајдени ${n} од 10">${Array.from({length:10},(_,i)=>`<svg viewBox="0 0 40 36"><path d="${HEART}" ${i<n?'fill="#ff6fa6"':'fill="none" stroke="rgba(255,213,138,.55)" stroke-width="2"'}/></svg>`).join('')}</div>
-    <p class="vsm">${n>=10?(mp?'Ги најде сите 10 лажни! Остана уште еден QR-⁠код — тој е вистинскиот.':'Ги најде сите 10 лажни! Остана уште само вистинскиот.'):`Пронајде ${n} од 10 лажни QR-⁠кодови. Вистинскиот е уште скриен…`}</p>
+    <div class="tally" role="img" aria-label="Пронајдени ${n} од ${TOTAL}">${Array.from({length:TOTAL},(_,i)=>`<svg viewBox="0 0 40 36"><path d="${HEART}" ${i<n?'fill="#ff6fa6"':'fill="none" stroke="rgba(255,213,138,.55)" stroke-width="2"'}/></svg>`).join('')}</div>
+    <p class="vsm">${n>=TOTAL?(mp?'Ги најде сите 18 лажни! Остана уште еден QR-⁠код — тој е вистинскиот.':'Ги најде сите 18 лажни! Остана уште само вистинскиот.'):`Пронајде ${n} од 18 лажни QR-⁠кодови. Вистинскиот е уште скриен…`}</p>
     <p class="next">Побарај друг QR-⁠код</p>
     <button class="btn ghost" type="button">Пробај пак</button>`;
   st.appendChild(card);$('button',card).onclick=()=>location.reload();S.ding(91);
@@ -556,10 +577,317 @@ function g10(){
       verdict(10,'Џекпот!','Ја освои главната награда — само што таа е во друг QR-⁠код.')}});
 }
 
+/* 11 — a safe with a code; inside, a squeaky rubber duck */
+function g11(){
+  st.innerHTML=`<style>
+  .safe{position:relative;width:min(62vw,240px);aspect-ratio:1/.92;perspective:700px}
+  .sbody{position:absolute;inset:0;border-radius:18px;background:linear-gradient(160deg,#8a8d99,#4a4c56 60%,#33343c);box-shadow:0 22px 50px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.25)}
+  .sin{position:absolute;inset:16px;border-radius:10px;background:radial-gradient(circle at 50% 60%,#3a1226,#12060d 75%);display:grid;place-items:center;overflow:hidden}
+  .sin svg{width:58%;height:auto;opacity:0;transform:scale(.6);transition:opacity .5s .5s,transform .6s cubic-bezier(.2,1.6,.4,1) .5s;cursor:pointer}
+  .open .sin svg{opacity:1;transform:none}
+  .door{position:absolute;inset:16px;border-radius:10px;background:linear-gradient(150deg,#a3a6b3,#5f616c 55%,#474851);box-shadow:inset 0 0 0 3px rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.35);transform-origin:left center;transition:transform 1.3s cubic-bezier(.3,1.25,.5,1);display:grid;place-items:center}
+  .open .door{transform:rotateY(-108deg)}
+  .dial{width:44%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#2c2d33 0 3deg,#5a5c66 3deg 10deg);border:6px solid #c9cbd4;box-shadow:0 6px 14px rgba(0,0,0,.45);position:relative;transition:transform .25s}
+  .dial::after{content:"";position:absolute;inset:30%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#e9ebf2,#8e909a)}
+  .dial::before{content:"";position:absolute;left:50%;top:4%;width:4px;height:16%;margin-left:-2px;background:#ffd58a;border-radius:2px;z-index:1}
+  .hnd{position:absolute;right:10%;top:35%;width:11%;height:30%;border-radius:8px;background:linear-gradient(90deg,#c9cbd4,#777a85)}
+  .rv{position:absolute;width:8px;height:8px;border-radius:50%;background:#cfd1d9;box-shadow:inset -1px -1px 0 rgba(0,0,0,.35)}
+  .lcd{min-width:min(70vw,250px);min-height:58px;padding:10px 18px;border-radius:12px;background:#0c1a12;border:1px solid rgba(155,227,122,.35);color:#9be37a;font:600 34px/1 "Cormorant Garamond",serif;letter-spacing:.3em;display:grid;place-items:center;text-shadow:0 0 12px rgba(155,227,122,.6);font-variant-numeric:tabular-nums}
+  .lcd.bad{color:#ff7a7a;border-color:rgba(255,111,111,.5);text-shadow:0 0 12px rgba(255,111,111,.6);letter-spacing:.1em}
+  .pad{display:grid;grid-template-columns:repeat(3,66px);gap:10px}
+  .pad button{height:56px;border-radius:14px;border:1px solid rgba(255,213,138,.35);background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.03));color:#fff;font-size:25px;font-weight:600}
+  .pad button:active{background:rgba(255,111,166,.32)}
+  .pad .ok{background:linear-gradient(180deg,#ff86b4,#e2508a);font-size:20px}.pad .cl{font-size:16px}
+  </style>
+  <p class="t" id="m">Внеси ја тајната шифра од четири бројки.</p>
+  <div class="safe" id="sf"><div class="sbody"></div>
+    <div class="sin"><svg viewBox="0 0 120 100" role="img" aria-label="Гумена патка"><ellipse cx="60" cy="96" rx="40" ry="4" fill="#000" opacity=".3"/><path d="M18 62C18 46 34 40 52 44C60 30 74 24 86 30C98 36 98 52 90 58C104 58 108 66 102 76C94 90 70 94 48 92C28 90 18 78 18 62Z" fill="#ffd23c"/><path d="M30 64C40 58 58 60 66 70C56 78 38 78 30 64Z" fill="#f5b800"/><path d="M92 40L110 42L94 50Z" fill="#ff8a2c"/><circle cx="80" cy="38" r="4" fill="#222"/><circle cx="81.4" cy="36.6" r="1.3" fill="#fff"/></svg></div>
+    <div class="door"><span class="rv" style="left:8px;top:8px"></span><span class="rv" style="right:8px;top:8px"></span><span class="rv" style="left:8px;bottom:8px"></span><span class="rv" style="right:8px;bottom:8px"></span><div class="dial" id="dl"></div><div class="hnd"></div></div>
+  </div>
+  <div class="lcd" id="lcd"></div>
+  <div class="pad" id="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-k="${n}">${n}</button>`).join('')}<button type="button" class="cl" data-k="c">Бриши</button><button type="button" data-k="0">0</button><button type="button" class="ok" data-k="ok">ОК</button></div>`;
+  const lcd=$('#lcd',st),m=$('#m',st),sf=$('#sf',st),dl=$('#dl',st),pad=$('#pad',st);let code='',tries=0,rot=0,fin=false;
+  const show=()=>{lcd.classList.remove('bad');lcd.textContent=(code+'____').slice(0,4).split('').join(' ')};
+  pad.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||fin)return;const k=b.dataset.k;
+    if(k==='c'){code=code.slice(0,-1);S.tick();show();return}
+    if(k==='ok'){if(code.length<4){S.err();return}check();return}
+    if(code.length>=4)return;code+=k;S.key(+k);rot+=R(25,70)*(code.length%2?1:-1);dl.style.transform=`rotate(${rot}deg)`;show()});
+  function check(){tries++;
+    if(code==='1919'||tries>=3){fin=true;lcd.textContent='ОТВОРЕНО';S.ding(88);m.textContent=code==='1919'?'Браво! Сефот се отвора…':'Добро, добро… шифрата беше 1919. Сефот се отвора!';
+      setTimeout(()=>{sf.classList.add('open');S.creak()},500);
+      setTimeout(()=>{m.textContent='Внатре има… гумена патка?! Допри ја.';const d=$('.sin svg',sf);d.addEventListener('click',()=>{S.squeak();const[x,y]=pt(d,.4);sparks(x,y,8)})},1700);
+      setTimeout(()=>{S.squeak();verdict(11,'Празен сеф!','Во сефот имаше само гумена патка. Вистинскиот подарок е во друг QR-⁠код.')},3700);return}
+    lcd.classList.add('bad');lcd.textContent='ГРЕШКА';S.err();sf.classList.remove('shake');void sf.getBoundingClientRect();sf.classList.add('shake');
+    m.textContent=tries===1?'Погрешно! Совет: бројот што годинава го славиш, напишан двапати.':'Пак погрешно! Совет: 1… 9… 1… 9…';code='';setTimeout(show,900)}
+  show();
+}
+
+/* 12 — a cat guards the gift; pet it until it leaves; the box holds only its yarn */
+function g12(){
+  st.innerHTML=`<style>
+  .cw{position:relative;width:min(72vw,280px);height:min(100vw,380px)}
+  .gb{position:absolute;left:12%;right:12%;bottom:0;cursor:pointer}
+  .gb svg{width:100%;height:auto;overflow:visible;display:block}
+  .gb .lid{transform-box:fill-box;transform-origin:50% 100%;transition:transform .45s cubic-bezier(.2,1.2,.4,1),opacity .45s}
+  .gb .op .lid{transform:translate(-14px,-70px) rotate(-28deg);opacity:0}
+  .cat{position:absolute;left:8%;right:8%;bottom:37%;cursor:pointer;transition:transform 1.3s ease-in,opacity 1.3s}
+  .cat svg{width:100%;height:auto;display:block;overflow:visible}
+  .gone .cat{transform:translateX(130%) rotate(10deg);opacity:0;pointer-events:none}
+  .tail{transform-box:fill-box;transform-origin:0% 100%;animation:sw 1.6s ease-in-out infinite alternate}
+  @keyframes sw{to{transform:rotate(-16deg)}}
+  .eyes{transform-box:fill-box;transform-origin:50% 50%;animation:bl 4s infinite}
+  @keyframes bl{0%,92%,100%{transform:none}95%{transform:scaleY(.1)}}
+  .happy .eyes{animation:none;transform:scaleY(.15)}
+  .angry .eyes{animation:none;transform:scaleY(.4)}
+  .angry .ears{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(.6)}
+  .yarn{position:absolute;left:50%;bottom:28%;width:34%;transform:translate(-50%,40px) scale(.3);opacity:0;transition:transform .6s cubic-bezier(.2,1.6,.4,1),opacity .4s;pointer-events:none}
+  .yarn.v{transform:translate(-50%,0) scale(1);opacity:1}
+  </style>
+  <p class="t" id="m">Мачето седи на твојот подарок. Помази го за да се помести.</p>
+  <div class="cw" id="cw">
+    <div class="gb" id="gbx">${giftSVG('#ff7aad','#ffd58a','#ff9cc4')}</div>
+    <svg class="yarn" id="yr" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="#c98cff"/><path d="M8 24Q30 10 52 26M6 34Q30 22 54 38M12 46Q30 34 48 50M20 8Q12 30 24 56M36 5Q46 28 40 56" fill="none" stroke="#a066e0" stroke-width="2.5"/><path d="M54 40Q66 48 58 58" fill="none" stroke="#c98cff" stroke-width="3"/></svg>
+    <div class="cat" id="ct"><svg viewBox="0 0 200 170" role="img" aria-label="Мачка">
+      <g class="tail"><path d="M150 140C186 134 190 100 175 80" fill="none" stroke="#e0883d" stroke-width="14" stroke-linecap="round"/></g>
+      <ellipse cx="105" cy="128" rx="58" ry="40" fill="#f0a050"/><ellipse cx="105" cy="140" rx="34" ry="22" fill="#ffe2c4"/>
+      <g class="ears"><path d="M58 52L64 14L92 40Z" fill="#f0a050"/><path d="M152 52L146 14L118 40Z" fill="#f0a050"/><path d="M66 44L69 24L84 39Z" fill="#ff9cb8"/><path d="M144 44L141 24L126 39Z" fill="#ff9cb8"/></g>
+      <circle cx="105" cy="66" r="46" fill="#f0a050"/>
+      <path d="M90 26Q105 32 120 26M84 36Q105 42 126 36" stroke="#d7782c" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <g class="eyes"><ellipse cx="86" cy="64" rx="8" ry="10" fill="#2b2b2b"/><ellipse cx="124" cy="64" rx="8" ry="10" fill="#2b2b2b"/><circle cx="88" cy="60" r="3" fill="#fff"/><circle cx="126" cy="60" r="3" fill="#fff"/></g>
+      <path d="M100 80L110 80L105 86Z" fill="#ff7aa0"/><path d="M105 86Q100 94 93 91M105 86Q110 94 117 91" fill="none" stroke="#5a3a2a" stroke-width="2.4" stroke-linecap="round"/>
+      <g stroke="#fff" stroke-width="1.6" opacity=".9"><path d="M80 82L54 78M80 87L54 90M130 82L156 78M130 87L156 90"/></g>
+      <ellipse cx="76" cy="80" rx="7" ry="4" fill="#ff8fb0" opacity=".5"/><ellipse cx="134" cy="80" rx="7" ry="4" fill="#ff8fb0" opacity=".5"/>
+      <ellipse cx="82" cy="162" rx="14" ry="8" fill="#f6b46c"/><ellipse cx="128" cy="162" rx="14" ry="8" fill="#f6b46c"/></svg></div>
+  </div>`;
+  const cw=$('#cw',st),ct=$('#ct',st),gb=$('#gbx',st),yr=$('#yr',st),m=$('#m',st);
+  const MP=['Мррр… уште малку.','Мрррр… му се допаѓа!','Уште, уште…','Скоро се помести…','Мрррррр!'];let pets=0,free=false,opened=false,ht=0;
+  ct.addEventListener('click',()=>{if(free)return;pets++;S.purr(1.2);cw.classList.add('happy');clearTimeout(ht);ht=setTimeout(()=>cw.classList.remove('happy'),900);
+    const[x,y]=pt(ct,.3);burst(x,y,5,{types:['h'],spread:.8,s0:60,s1:160,grav:-40,size:[8,13],life:[1,1.6]});m.textContent=MP[Math.min(pets-1,MP.length-1)];
+    if(pets>=5){free=true;setTimeout(()=>{S.meow();cw.classList.add('gone');m.textContent='Мачето отиде. Отвори го подарокот!'},700)}});
+  gb.addEventListener('click',()=>{
+    if(!free){S.hiss();cw.classList.add('angry');ct.classList.remove('shake');void ct.getBoundingClientRect();ct.classList.add('shake');m.textContent='Ссс! Прво помази го мачето.';setTimeout(()=>cw.classList.remove('angry'),900);return}
+    if(opened)return;opened=true;$('svg',gb).classList.add('op');S.pop();const[x,y]=pt(gb,.35);sparks(x,y,12);
+    setTimeout(()=>{yr.classList.add('v');S.boing();m.textContent='…во кутијата има само клопче волна.'},400);
+    setTimeout(()=>{S.meow();verdict(12,'Мачешка кутија!','Мачето си ја чуваше својата играчка. Вистинскиот подарок е во друг QR-⁠код.')},2000)});
+}
+
+/* 13 — a game show: "how well do you know me?" */
+function g13(){
+  const Q=[{q:'Која е најубавата девојка на светот?',a:['Ти','Ти','Ти','Сите одговори се точни'],ok:[0,1,2,3],r:'Точно! Сите четири одговори беа точни.'},
+    {q:'Колку години полнеш?',a:['18','19','20','91'],ok:[1],r:'Точно! 19 — и секоја година си поубава.',no:'Хм… провери пак во личната карта.'},
+    {q:'Колку те сакам?',a:['Многу','Премногу','До Месечината и назад','Повеќе од сето тоа'],ok:[0,1,2,3],r:'Точно! Ова беше лесно.'},
+    {q:'Каде е подарокот?',a:['Тука','Под тортата','Во друг QR-⁠код','Во фрижидер'],ok:[2],r:'ТОЧНО!',no:'Погрешно! Не е таму.'}];
+  st.innerHTML=`<style>
+  .show{width:min(92vw,440px);display:grid;gap:14px}
+  .bar5{display:flex;justify-content:space-between;align-items:center;font-size:17px;color:var(--soft)}
+  .dots5{display:flex;gap:6px}.dots5 i{width:10px;height:10px;border-radius:50%;background:rgba(255,213,138,.25)}.dots5 i.on{background:#ffd58a;box-shadow:0 0 10px #ffd58a}
+  .tmr{height:6px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}.tmr i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ffd58a,#ff6fa6)}
+  .qc{padding:22px 18px;border-radius:20px;background:linear-gradient(180deg,#3b1127,#24091a);border:1px solid var(--line);font-size:clamp(23px,6vw,28px);line-height:1.25;color:#fff;text-wrap:balance;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+  .ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ans button{min-height:62px;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,213,138,.4);background:rgba(255,255,255,.06);color:#fff;font-size:19px;font-weight:600;line-height:1.15;text-align:left;display:flex;gap:10px;align-items:center}
+  .ans b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#ffd58a;color:#4a0b24;font-size:15px}
+  .ans .ok{background:rgba(120,220,140,.25);border-color:#8fe39f}
+  .ans .no{background:rgba(255,90,90,.2);border-color:#ff8a8a;animation:shake .45s;opacity:.6}
+  .res{margin:0;min-height:1.4em;font-style:italic;font-size:21px;color:var(--gold)}
+  </style>
+  <div class="show"><div class="bar5"><span id="qn"></span><span class="dots5">${'<i></i>'.repeat(4)}</span></div><div class="tmr"><i id="tm"></i></div><div class="qc" id="qc"></div><div class="ans" id="an"></div><p class="res" id="rs"></p></div>`;
+  const qn=$('#qn',st),qc=$('#qc',st),an=$('#an',st),rs=$('#rs',st),tm=$('#tm',st),dots=[...st.querySelectorAll('.dots5 i')];let i=0,busy=false;
+  function load(){const q=Q[i];qn.textContent=`Прашање ${i+1} од 4`;qc.textContent=q.q;rs.textContent='';an.innerHTML=q.a.map((a,j)=>`<button type="button" data-j="${j}"><b>${'АБВГ'[j]}</b><span>${a}</span></button>`).join('');
+    tm.style.transition='none';tm.style.width='100%';void tm.getBoundingClientRect();tm.style.transition='width 12s linear';tm.style.width='0%';busy=false}
+  an.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy||b.disabled)return;const j=+b.dataset.j,q=Q[i];
+    if(q.ok.includes(j)){busy=true;b.classList.add('ok');dots[i].classList.add('on');rs.textContent=q.r;const[x,y]=pt(b);
+      if(i<3){S.ding(88);S.applause(1.2);sparks(x,y,14);setTimeout(()=>{i++;load()},1800)}
+      else{S.tada();S.applause(2.6);burst(x,y,40);setTimeout(()=>verdict(13,'Квизот заврши!','4 од 4 точни! И точно погоди: подарокот е во друг QR-⁠код.'),2100)}}
+    else{b.classList.add('no');b.disabled=true;S.buzz();rs.textContent=q.no||'Погрешно!'}});
+  S.tada();load();
+}
+
+/* 14 — twelve balloons, one of them "hides the gift" */
+function g14(){
+  const COLS=['#ff5c95','#ffd58a','#ff8fbf','#c98cff','#7fd1c7','#ff6f6f','#ffb36b','#9fd8ff','#e2306f','#ffd3e4','#ffc93c','#a7e3db'];
+  const NOTES=['Студено!','Не е тука.','Ладно…','Хе-хе!','Топло? Не.','Празно!','Пробај друго.','Ништо.','Скоро!','Уф!','Уште едно…'];
+  const P=COLS.map((c,i)=>({c,x:4+(i%4)*24+R(-3,3),y:5+Math.floor(i/4)*30+R(-3,5),d:R(0,3),s:R(.88,1.08)}));
+  st.innerHTML=`<style>
+  .sky{position:relative;width:min(92vw,460px);height:min(118vw,520px)}
+  .bl{position:absolute;width:21%;cursor:pointer;animation:fl 3.4s ease-in-out infinite alternate;transition:transform .12s,opacity .12s}
+  .bl svg{width:100%;height:auto;overflow:visible;display:block}
+  .bl.pp{transform:scale(1.4);opacity:0;pointer-events:none}
+  @keyframes fl{to{translate:0 -12px}}
+  .nt{position:absolute;transform:translate(-50%,-50%);font-style:italic;font-size:20px;color:#fff;white-space:nowrap;pointer-events:none;animation:upn 1.4s ease-out forwards;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+  @keyframes upn{to{transform:translate(-50%,-170%);opacity:0}}
+  .cnt{margin:0;font-size:18px;color:var(--soft)}
+  </style>
+  <p class="t" id="m">Едно од балончињата го крие подарокот. Пукни ги!</p>
+  <div class="sky" id="sky">${P.map((p,i)=>`<div class="bl" data-i="${i}" style="left:${p.x.toFixed(1)}%;top:${p.y.toFixed(1)}%;animation-delay:-${p.d.toFixed(2)}s;scale:${p.s.toFixed(2)}"><svg viewBox="0 0 60 110" role="img" aria-label="Балон"><path d="M30 72Q26 90 34 108" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/><path d="M30 2C14 2 4 16 4 32C4 52 20 66 30 70C40 66 56 52 56 32C56 16 46 2 30 2Z" fill="${p.c}"/><path d="M26 70L34 70L30 76Z" fill="${p.c}"/><ellipse cx="20" cy="20" rx="6" ry="10" fill="#fff" opacity=".35" transform="rotate(-20 20 20)"/></svg></div>`).join('')}</div>
+  <p class="cnt" id="cn">Остануваат: 12</p>`;
+  const sky=$('#sky',st),cn=$('#cn',st),m=$('#m',st);let left=12,ni=0;
+  sky.addEventListener('click',e=>{const b=e.target.closest('.bl');if(!b||b.classList.contains('pp'))return;const i=+b.dataset.i,r=b.getBoundingClientRect(),sr=sky.getBoundingClientRect();
+    b.classList.add('pp');S.pop();osc('sine',R(500,900),R(180,380),now(),.12,.15);
+    burst(r.left+r.width/2,r.top+r.height*.3,16,{types:['r'],cols:[P[i].c,'#fff'],spread:3.2,s0:80,s1:300,grav:300,size:[4,9],life:[.8,1.4]});
+    left--;cn.textContent='Остануваат: '+left;
+    const n=document.createElement('div');n.className='nt';n.style.left=(r.left-sr.left+r.width/2)+'px';n.style.top=(r.top-sr.top+r.height*.3)+'px';n.textContent=left?NOTES[ni++%NOTES.length]:'Празно!';sky.appendChild(n);setTimeout(()=>n.remove(),1500);
+    if(left===3)m.textContent='Уште три… сигурно е во некое од нив!';
+    if(left===1)m.textContent='Последното балонче! Мора да е во него!';
+    if(!left){m.textContent='…и тоа беше празно!';setTimeout(()=>{S.boing();verdict(14,'Пук!','Сите дванаесет балони беа празни. Вистинскиот подарок е во друг QR-⁠код.')},800)}});
+}
+
+/* 15 — "loves me, loves me not": nine petals, so it always ends on "loves me" */
+function g15(){
+  const N=9;
+  st.innerHTML=`<style>
+  .flw{width:min(70vw,270px);height:auto;overflow:visible}
+  .pt{cursor:pointer;transition:transform 1.1s cubic-bezier(.3,.1,.6,1),opacity 1.1s;transform-box:fill-box;transform-origin:50% 100%}
+  .pt.off{opacity:0;pointer-events:none}
+  .lv{margin:0;font-family:"Great Vibes",cursive;font-size:clamp(46px,13vw,72px);line-height:1;color:#ffe4ee;min-height:1.1em;filter:drop-shadow(0 0 14px rgba(255,111,166,.6));transition:color .3s}
+  .lv.not{color:#bfa3b2;filter:none}
+  </style>
+  <p class="t" id="m">Откини ливче по ливче: ме сака, не ме сака…</p>
+  <p class="lv" id="lv">&nbsp;</p>
+  <svg class="flw" viewBox="0 0 200 300" role="img" aria-label="Цвеќе со ливчиња">
+    <defs><pattern id="seed" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#e0a21c"/></pattern></defs>
+    <path d="M100 150C98 200 104 250 100 298" stroke="#6a987a" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M101 230C120 210 146 212 152 222C136 234 116 236 101 230Z" fill="#7fae8c"/><path d="M99 262C80 244 56 246 50 256C66 268 86 270 99 262Z" fill="#7fae8c"/>
+    ${Array.from({length:N},(_,i)=>`<g transform="rotate(${(i*360/N).toFixed(1)} 100 100)"><ellipse class="pt" cx="100" cy="58" rx="17" ry="38" fill="${i%2?'#fff3f8':'#ffe1ec'}" stroke="#f2b8cc" stroke-width="1.5"/></g>`).join('')}
+    <circle cx="100" cy="100" r="24" fill="#ffc93c"/><circle cx="100" cy="100" r="24" fill="url(#seed)"/>
+  </svg>`;
+  const lv=$('#lv',st),m=$('#m',st),pts=[...st.querySelectorAll('.pt')];let k=0,fin=false;
+  pts.forEach((p,i)=>p.addEventListener('click',()=>{if(fin||p.classList.contains('off'))return;const a=i*2*Math.PI/N,d=200;
+    p.style.transform=`translate(${(d*Math.sin(a)).toFixed(1)}px,${(d*Math.cos(a)).toFixed(1)}px) rotate(${R(-90,90).toFixed(0)}deg)`;p.classList.add('off');k++;
+    const yes=k%2===1;S.pluck(yes?79:72);lv.textContent=yes?'Ме сака':'Не ме сака';lv.classList.toggle('not',!yes);
+    if(k===N){fin=true;lv.textContent='МЕ САКА!';S.tada();const[x,y]=pt($('svg',st),.33);burst(x,y,40,{types:['h','s']});m.textContent='Ме сака! Се знаеше.';
+      setTimeout(()=>{m.textContent='…ама подарокот не беше во цвеќето.';S.aww();verdict(15,'Ме сака!','Цвеќето не лаже — те сакам. Но подарокот е во друг QR-⁠код.')},1900)}}));
+}
+
+/* 16 — an incoming call from "The Gift" that won't take no for an answer */
+function g16(){
+  const GM='<svg viewBox="0 0 40 40"><rect x="6" y="16" width="28" height="20" rx="3" fill="#fff"/><rect x="4" y="11" width="32" height="7" rx="2" fill="#ffe3ee"/><rect x="18" y="11" width="4" height="25" fill="#ff6fa6"/><path d="M20 11C16 4 9 5 11 9C12 11 17 11 20 11ZM20 11C24 4 31 5 29 9C28 11 23 11 20 11Z" fill="#ff6fa6"/></svg>';
+  st.innerHTML=`<style>
+  .phn{width:min(82vw,320px);min-height:min(130vw,520px);border-radius:38px;padding:34px 22px 26px;background:linear-gradient(180deg,#2a0d1e,#12060d);border:2px solid rgba(255,213,138,.35);box-shadow:0 26px 60px rgba(0,0,0,.55),inset 0 0 0 6px #0b0408;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:16px;text-align:center}
+  .av{position:relative;width:96px;height:96px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ff9cc4,#d9437f);display:grid;place-items:center}
+  .av svg{width:56px;height:56px}
+  .ring .av::before,.ring .av::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(255,111,166,.6);animation:rp 1.6s ease-out infinite}
+  .ring .av::after{animation-delay:.8s}
+  @keyframes rp{to{inset:-36px;opacity:0}}
+  .who{margin:12px 0 0;font-size:28px;font-weight:600;color:#fff}
+  .sub{margin:2px 0 0;font-size:17px;color:var(--soft);font-variant-numeric:tabular-nums}
+  .tr{width:100%;display:flex;flex-direction:column;gap:8px;font-size:19px;font-style:italic;color:#ffe9f1;text-align:left}
+  .tr p{margin:0;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.07);animation:rise .4s ease both}
+  .cb{display:flex;gap:56px}
+  .cb button{width:68px;height:68px;border-radius:50%;border:0;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+  .cb svg{width:30px;height:30px}
+  .dec{background:#e5484d}.acc{background:#30a46c;animation:wig 1s ease-in-out infinite}
+  @keyframes wig{0%,50%,100%{transform:rotate(0)}10%,30%{transform:rotate(-12deg)}20%,40%{transform:rotate(12deg)}}
+  .incall .acc{display:none}
+  </style>
+  <div class="phn ring" id="ph">
+    <div><div class="av">${GM}</div><p class="who" id="who">Подарокот</p><p class="sub" id="sub">Дојдовен повик…</p></div>
+    <div class="tr" id="tr"></div>
+    <div class="cb"><button class="dec" id="dc" type="button" aria-label="Одбиј"><svg viewBox="0 0 24 24"><path d="M3 15c5-5 13-5 18 0l-2.5 2.5-3-2v-3c-2-.7-5-.7-7 0v3l-3 2z" fill="#fff"/></svg></button><button class="acc" id="ac" type="button" aria-label="Одговори"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="#fff"/></svg></button></div>
+  </div>
+  <p class="t" id="m">Некој те бара…</p>`;
+  const ph=$('#ph',st),who=$('#who',st),sub=$('#sub',st),tr=$('#tr',st),m=$('#m',st),dc=$('#dc',st);let rt=0,dec=0,inCall=false;
+  const vib=p=>{try{if(navigator.vibrate)navigator.vibrate(p)}catch(_){}};
+  function ring(){ph.classList.add('ring');S.ring();vib([300,150,300]);rt=setInterval(()=>{S.ring();vib([300,150,300])},1600)}
+  function stopRing(){clearInterval(rt);ph.classList.remove('ring');vib(0)}
+  dc.addEventListener('click',()=>{if(inCall)return;stopRing();S.busy();dec++;sub.textContent='Одбиен повик';
+    m.textContent=dec===1?'Го одби подарокот?! Се јавува пак…':'Подарокот не прифаќа „не“.';
+    setTimeout(()=>{if(inCall)return;who.textContent=['Подарокот','Подарокот (пак)','Подарокот (ИТНО!)'][Math.min(dec,2)];sub.textContent='Дојдовен повик…';ring()},1500)});
+  $('#ac',st).addEventListener('click',async()=>{if(inCall)return;inCall=true;stopRing();S.ding(84);ph.classList.add('incall');m.textContent='Повикот е во тек…';const t0=performance.now();
+    const tt=setInterval(()=>{const s=Math.floor((performance.now()-t0)/1000);sub.textContent=`0${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`},250);
+    for(const l of['Ало? Ало? Ме слушаш?','Тука е твојот подарок… па, не баш тука.','Јас сум само лажен подарок што се јавува од QR-⁠код.','Вистинскиот те чека во друг QR-⁠код. Чао!']){
+      await wait(550);const p=document.createElement('p');tr.appendChild(p);for(let i=1;i<=l.length;i++){p.textContent=l.slice(0,i);if(l[i-1]!==' '&&i%2)S.blip();await wait(36)}}
+    await wait(700);clearInterval(tt);S.busy();sub.textContent='Повикот заврши';m.textContent='Спушти.';dc.disabled=true;
+    setTimeout(()=>verdict(16,'Повикот заврши!','Подарокот се јави само да ти каже дека е во друг QR-⁠код.'),1500)});
+  ring();
+}
+
+/* 17 — the big red button you must NOT press */
+function g17(){
+  st.innerHTML=`<style>
+  .rbase{padding:22px;border-radius:50%;background:radial-gradient(circle,#3a3b44,#1c1c22);box-shadow:inset 0 3px 6px rgba(255,255,255,.12),0 20px 40px rgba(0,0,0,.5)}
+  .rbtn{width:min(54vw,200px);aspect-ratio:1;border-radius:50%;border:0;background:radial-gradient(circle at 40% 32%,#ff8a8a,#e0262f 45%,#8e0d14);box-shadow:0 14px 0 #5c070c,0 26px 40px rgba(0,0,0,.5),inset 0 4px 10px rgba(255,255,255,.3);color:#fff;font:600 clamp(18px,4.6vw,22px)/1.1 "Cormorant Garamond",serif;padding:18px;transition:transform .08s,box-shadow .08s}
+  .rbtn:active{transform:translateY(10px);box-shadow:0 4px 0 #5c070c,0 12px 24px rgba(0,0,0,.5),inset 0 4px 10px rgba(255,255,255,.3)}
+  .rbtn.glow{animation:gw .6s ease-in-out infinite alternate}
+  @keyframes gw{to{filter:drop-shadow(0 0 28px #ff3b3b)}}
+  .alarm{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle,rgba(255,0,0,0) 30%,rgba(255,0,0,.5));opacity:0}
+  .alarm.on{animation:al .5s ease-in-out infinite alternate}
+  @keyframes al{from{opacity:.1}to{opacity:.9}}
+  .flash{position:fixed;inset:0;z-index:5;pointer-events:none;background:#fff;opacity:0;transition:opacity 1.2s}
+  .flash.on{opacity:1;transition:none}
+  .cd{margin:0;min-height:1em;font:600 clamp(64px,20vw,110px)/1 "Cormorant Garamond",serif;color:#ff4d4d;text-shadow:0 0 30px rgba(255,0,0,.7)}
+  .quake{animation:qk .09s infinite}
+  @keyframes qk{50%{transform:translate(3px,-3px) rotate(.4deg)}}
+  </style>
+  <div class="alarm" id="al"></div><div class="flash" id="fl"></div>
+  <p class="t" id="m">Само едно правило: што и да правиш, НЕ го притискај црвеното копче.</p>
+  <div class="rbase"><button class="rbtn" id="rb" type="button">НЕ ГО<br>ПРИТИСКАЈ</button></div>
+  <p class="cd" id="cd"></p>`;
+  const rb=$('#rb',st),m=$('#m',st),al=$('#al',st),fl=$('#fl',st),cd=$('#cd',st);let n=0,busy=false;
+  rb.addEventListener('click',async()=>{if(busy)return;n++;
+    if(n===1){S.beep(880);m.textContent='Еј! Реков НЕ.';return}
+    if(n===2){S.beep(880);setTimeout(()=>S.beep(880),160);rb.classList.add('glow');m.textContent='Сериозно. Престани.';return}
+    if(n===3){S.siren(2.2);al.classList.add('on');m.textContent='ПОСЛЕДНО ПРЕДУПРЕДУВАЊЕ!';rb.textContent='НЕ!!!';return}
+    busy=true;rb.disabled=true;m.textContent='Самоуништување за…';st.classList.add('quake');S.siren(3.4);
+    for(const c of['3','2','1']){cd.textContent=c;S.beep(c==='1'?1320:1000);await wait(1000)}
+    cd.textContent='';st.classList.remove('quake');al.classList.remove('on');fl.classList.add('on');S.boom();burst(W/2,H/2,60,{types:['h','s','r'],spread:3.2,s0:200,s1:700,grav:260});
+    requestAnimationFrame(()=>requestAnimationFrame(()=>fl.classList.remove('on')));
+    await wait(1400);m.textContent='…';await wait(900);m.textContent='Ништо не експлодираше. Освен твојата љубопитност.';rb.classList.remove('glow');rb.innerHTML='ТИ<br>РЕКОВ';
+    await wait(1000);verdict(17,'Ти реков!','Притисна, нели? Ништо страшно — а подарокот е во друг QR-⁠код.')});
+}
+
+/* 18 — mini-game: catch falling hearts in a basket for 20 seconds */
+function g18(){
+  st.innerHTML=`<style>
+  .gm{position:relative;width:min(92vw,420px);height:min(120vw,520px);border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(59,17,39,.85),rgba(18,6,13,.92));overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+  .gm canvas{position:absolute;inset:0;width:100%;height:100%}
+  .hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:10px 14px;font-size:21px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums;pointer-events:none}
+  .ov{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;padding:20px;background:rgba(18,6,13,.55);text-align:center}
+  .ov p{margin:0;font-size:20px;color:var(--soft);font-style:italic;max-width:26ch}
+  .lg{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;font-size:17px;color:#fff}
+  .lg span{display:flex;align-items:center;gap:6px}.lg i{width:14px;height:14px;border-radius:50%}
+  </style>
+  <p class="t" id="m">Фати што повеќе срца за 20 секунди. Пази на лимоните!</p>
+  <div class="gm" id="gm"><canvas id="gc"></canvas><div class="hud"><span id="sc">0 поени</span><span id="tl">20 s</span></div>
+    <div class="ov" id="ov"><p>Влечи ја кошничката лево-десно со прстот.</p><div class="lg"><span><i style="background:#ff5c95"></i>срце +1</span><span><i style="background:#ffc93c"></i>ѕвезда +3</span><span><i style="background:#ffd84a;border-radius:40%"></i>лимон −2</span></div><button class="btn" id="g2" type="button">Почни</button></div></div>`;
+  const gm=$('#gm',st),c=$('#gc',st),x=c.getContext('2d'),sc=$('#sc',st),tl=$('#tl',st),ov=$('#ov',st),m=$('#m',st);
+  const dpr=Math.min(window.devicePixelRatio||1,2),r0=gm.getBoundingClientRect(),gw=r0.width,gh=r0.height;c.width=Math.round(gw*dpr);c.height=Math.round(gh*dpr);x.setTransform(dpr,0,0,dpr,0,0);
+  let bx=.5,items=[],score=0,tLeft=20,run=false,alive=true,spawn=0,lt=performance.now();
+  const setX=e=>{const r=gm.getBoundingClientRect();bx=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))};
+  gm.addEventListener('pointerdown',e=>{if(!run)return;setX(e);try{gm.setPointerCapture(e.pointerId)}catch(_){}});
+  gm.addEventListener('pointermove',e=>{if(run&&(e.pointerType==='mouse'||e.buttons))setX(e)});
+  const hp=(cx,cy,s)=>{x.beginPath();x.moveTo(cx,cy+s*.35);x.bezierCurveTo(cx-s*.95,cy-s*.25,cx-s*.5,cy-s,cx,cy-s*.45);x.bezierCurveTo(cx+s*.5,cy-s,cx+s*.95,cy-s*.25,cx,cy+s*.35);x.fill()};
+  const sp=(cx,cy,s)=>{x.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?s*.45:s;x.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r)}x.closePath();x.fill()};
+  const lp=(cx,cy,s)=>{x.save();x.translate(cx,cy);x.rotate(-.4);x.beginPath();x.ellipse(0,0,s*.95,s*.68,0,0,6.283);x.fill();x.beginPath();x.ellipse(-s,0,s*.2,s*.16,0,0,6.283);x.ellipse(s,0,s*.2,s*.16,0,0,6.283);x.fill();x.restore()};
+  function draw(){x.clearRect(0,0,gw,gh);
+    for(const it of items){x.fillStyle=it.k==='h'?'#ff5c95':it.k==='s'?'#ffc93c':'#ffd84a';if(it.k==='h')hp(it.x,it.y,it.s);else if(it.k==='s')sp(it.x,it.y,it.s);else lp(it.x,it.y,it.s*.8)}
+    const bw=Math.min(110,gw*.27),bh=38,cx=bx*(gw-bw)+bw/2,by=gh-bh-12;
+    x.fillStyle='#c98a4b';x.beginPath();x.moveTo(cx-bw/2,by);x.lineTo(cx+bw/2,by);x.lineTo(cx+bw/2-12,by+bh);x.lineTo(cx-bw/2+12,by+bh);x.closePath();x.fill();
+    x.strokeStyle='#8a5a2b';x.lineWidth=2;for(let i=1;i<5;i++){const yy=by+i*bh/5;x.beginPath();x.moveTo(cx-bw/2+2.4*i,yy);x.lineTo(cx+bw/2-2.4*i,yy);x.stroke()}
+    x.fillStyle='#ff9cc4';x.fillRect(cx-bw/2-4,by-6,bw+8,8);return{cx,bw,by}}
+  function frame(tn){const dt=Math.min(.05,Math.max(0,(tn-lt)/1000));lt=tn;
+    if(run){tLeft-=dt;spawn-=dt;if(spawn<=0){spawn=Math.max(.28,.75-(20-tLeft)*.022);const q=Math.random(),k=q<.62?'h':q<.76?'s':'l';items.push({k,x:R(20,gw-20),y:-20,s:k==='s'?15:17,v:R(150,230)+(20-tLeft)*9})}
+      tl.textContent=Math.max(0,Math.ceil(tLeft))+' s';if(tLeft<=0)end()}
+    const b=draw();
+    for(let i=items.length-1;i>=0;i--){const it=items[i];it.y+=it.v*dt;
+      if(it.y>b.by-8&&it.y<b.by+18&&Math.abs(it.x-b.cx)<b.bw/2+6){items.splice(i,1);if(!run)continue;const gr=gm.getBoundingClientRect();
+        if(it.k==='h'){score+=1;S.ding(84+score%12);burst(gr.left+it.x,gr.top+it.y,4,{types:['h'],spread:1,s0:60,s1:160,grav:-60,size:[6,10],life:[.6,1]})}
+        else if(it.k==='s'){score+=3;S.coin();sparks(gr.left+it.x,gr.top+it.y,8)}
+        else{score=Math.max(0,score-2);S.aww()}
+        sc.textContent=score+' поени';continue}
+      if(it.y>gh+30)items.splice(i,1)}
+    if(alive)requestAnimationFrame(frame)}
+  async function end(){run=false;tl.textContent='0 s';S.buzz();m.textContent='Време!';await wait(900);m.textContent=`Наградата за ${score} поени е…`;S.drum(1.6);await wait(1700);
+    m.textContent='…во друг QR-⁠код!';S.wah();await wait(900);alive=false;verdict(18,`${score} поени!`,'Супер фаќаш! Но вистинскиот подарок не паѓа од небо — тој е во друг QR-⁠код.')}
+  $('#g2',st).addEventListener('click',()=>{ov.classList.add('hide');run=true;S.tada();m.textContent='Ајде!'});
+  requestAnimationFrame(frame);
+}
+
 /* which prank this QR opens */
 const GAGS={1:['Имам торта само за тебе…','Запали ги свеќичките',g1],2:['Те чека една наша слика…','Покажи ја',g2],3:['Пред подарокот, мал тест…','Почни',g3],4:['Имам нешто само за тебе…','Отвори го подарокот',g4],5:['Еве го изненадувањето…','Вчитај',g5],
-  6:['Подготвена ли си?','Да!',g6],7:['Изгребај и освои подарок…','Земи гребенка',g7],8:['Еве едно колаче за тебе…','Земи го',g8],9:['Колку ме сакаш?','Да измериме',g9],10:['Заврти и освои изненадување…','Ајде',g10]};
-if(window.__reset){$('#ih').textContent='Ловот е ресетиран.';$('#go').classList.add('hide');$('.small').textContent='Следните 10 нови QR-⁠кодови ќе бидат лажни, а 11-тиот вистинскиот.'}
+  6:['Подготвена ли си?','Да!',g6],7:['Изгребај и освои подарок…','Земи гребенка',g7],8:['Еве едно колаче за тебе…','Земи го',g8],9:['Колку ме сакаш?','Да измериме',g9],10:['Заврти и освои изненадување…','Ајде',g10],
+  11:['Тајниот сеф е твој…','Отвори го сефот',g11],12:['Подарокот си има чувар…','Запознај го',g12],13:['Добредојде во квизот!','Почни го квизот',g13],14:['Подарокот е во едно балонче…','Пушти ги балоните',g14],
+  15:['Едно цвеќе само за тебе…','Земи го цвеќето',g15],16:['Некој те бара…','Види кој',g16],17:['Само едно правило…','Во ред',g17],18:['Ајде да играме игра…','Играј',g18]};
+if(window.__reset){$('#ih').textContent='Ловот е ресетиран.';$('#go').classList.add('hide');$('.small').textContent='Следните 18 нови QR-⁠кодови ќе бидат лажни, а 19-тиот вистинскиот.'}
 const[ih,bt,run]=GAGS[window.__gag]||GAGS[1];
 if(!window.__reset){$('#ih').textContent=ih;$('#go').textContent=bt}
 $('#go').addEventListener('click',()=>{initAudio();S.pop();const[x,y]=pt($('.gift'),.45);sparks(x,y,20);puffs(x,y,24,PINK,{sp:160,up:120,r:[20,40],g:[60,120],life:[1.4,2.2],a:.5});
