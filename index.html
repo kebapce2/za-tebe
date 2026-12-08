@@ -190,17 +190,70 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
   .msg .c.v{opacity:1;text-shadow:0 0 10px rgba(255,150,195,.25)}
   .orn{display:block;width:120px;height:18px;margin:18px auto 0;color:var(--gold);opacity:0;transition:opacity 1.2s}
   .orn.v{opacity:1}
-  .again{margin-top:10px;padding:10px 18px;min-height:44px;border:0;background:none;color:var(--soft);font-style:italic;font-size:18px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(243,188,210,.4)}
   </style>
   <div class="wish">
     <p>Затвори ги очите и замисли желба…</p>
     <button class="blow" id="blow">Дувни ги свеќичките</button>
   </div>
   <article class="letter">
-    <p class="msg" id="msg">Секој момент со тебе ми е наслов на една тема од мојот живот.</p>
+    <p class="msg" id="msg">Секој момент со тебе ми е наслов на една содржина од мојот живот!!!</p>
     <svg class="orn" viewBox="0 0 120 18" aria-hidden="true"><path d="M4 9H48M72 9H116" stroke="currentColor" stroke-width="1"/><path d="M60 15C52 10 52 4 56 4C58 4 60 6 60 7.5C60 6 62 4 64 4C68 4 68 10 60 15Z" fill="currentColor"/></svg>
-    <button class="again" id="again" hidden>Запали ги свеќичките пак</button>
+    <button class="more" id="more" hidden>Има уште нешто… ♥</button>
   </article>
+
+  <style>
+  .more{margin-top:16px;padding:12px 26px;min-height:50px;border-radius:999px;border:1px solid rgba(255,213,138,.6);background:linear-gradient(180deg,#ff86b4,#e2508a);color:#fff;font-size:20px;font-weight:600;box-shadow:0 10px 30px rgba(226,80,138,.4);animation:pulse 2.4s ease-in-out infinite}
+  .wsec{display:none;width:min(100%,560px);margin-top:26px;padding:28px 20px 22px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,214,230,.1),rgba(255,214,230,.03))}
+  .wsec.v{display:block;animation:rise 1s ease both}
+  .wsec h2,.fin h2{margin:0;font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(40px,11vw,60px);line-height:1.05;color:#ffe4ee;filter:drop-shadow(0 0 12px rgba(255,111,166,.55))}
+  .wsec .sub{margin:6px 0 16px;font-style:italic;font-size:19px;color:var(--soft)}
+  .hg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;max-width:330px;margin:0 auto}
+  .hb{position:relative;aspect-ratio:1;border:0;padding:0;background:none;animation:hbob 2.6s ease-in-out infinite;animation-delay:var(--d)}
+  .hb svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 0 8px rgba(255,111,166,.55));transition:transform .4s cubic-bezier(.2,1.6,.4,1)}
+  .hb span{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:12%;font-weight:600;font-size:16px;color:#fff}
+  .hb.op svg{transform:scale(.82)}
+  .hb.op path{fill:#ffd58a}
+  .hb.op span{color:#5a1430}
+  @keyframes hbob{50%{transform:translateY(-4px)}}
+  .wl{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px;text-align:left}
+  .wl li{display:flex;gap:10px;align-items:baseline;padding:9px 14px;border-radius:14px;background:rgba(255,255,255,.06);font-size:clamp(19px,5vw,22px);font-style:italic;color:#fff3f8;animation:rise .6s ease both}
+  .wl b{flex:none;min-width:1.6em;font-style:normal;color:var(--gold)}
+  .wcnt{margin:14px 0 0;font-size:17px;color:var(--soft)}
+  .allb{margin-top:10px;padding:8px 16px;border:0;background:none;color:var(--soft);font-style:italic;font-size:17px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(243,188,210,.4)}
+  .fin{display:none;width:min(100%,600px);margin-top:30px;padding:10px 6px 20px}
+  .fin.v{display:grid;justify-items:center;gap:6px;animation:rise 1.2s ease both}
+  .fin .l1{margin:0;font-family:"Great Vibes",cursive;font-size:clamp(36px,10vw,56px);line-height:1.1;color:#ffe4ee;text-wrap:balance;filter:drop-shadow(0 0 14px rgba(255,111,166,.6))}
+  .big{position:relative;width:min(88vw,400px);aspect-ratio:1/.92}
+  .big svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .big .sh{transform-box:fill-box;transform-origin:50% 50%;opacity:0;transform:scale(0)}
+  .fin.v .big .sh{animation:shin .6s cubic-bezier(.2,1.6,.4,1) forwards,shbeat 1.3s ease-in-out infinite;animation-delay:var(--d),calc(var(--d) + .7s)}
+  @keyframes shin{to{opacity:1;transform:scale(1)}}
+  @keyframes shbeat{0%,100%{opacity:1;transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}}
+  .big .bg{transform-box:fill-box;transform-origin:50% 50%;animation:beat 1.3s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.05)}30%{transform:scale(1)}45%{transform:scale(1.04)}}
+  .name{position:absolute;left:0;right:0;top:36%;margin:0;font-family:"Great Vibes",cursive;font-size:clamp(50px,15vw,84px);line-height:1;color:var(--gold);text-shadow:0 0 22px rgba(255,213,138,.65);opacity:0;transform:scale(.7);transition:opacity 1.4s ease 2.6s,transform 1.6s cubic-bezier(.2,1.3,.4,1) 2.6s}
+  .fin.v .name{opacity:1;transform:none}
+  .fin .l2{margin:4px 0 0;font-style:italic;font-weight:600;font-size:clamp(28px,7.6vw,40px);line-height:1.2;color:#fff3f8;text-wrap:balance;opacity:0;transition:opacity 1.4s ease 3.8s}
+  .fin.v .l2{opacity:1}
+  .fin .hrow{margin:6px 0 0;font-size:30px;letter-spacing:.25em;color:#ff6fa6;opacity:0;transition:opacity 1.2s ease 4.8s}
+  .fin.v .hrow{opacity:1}
+  .again{margin-top:10px;padding:10px 18px;min-height:44px;border:0;background:none;color:var(--soft);font-style:italic;font-size:18px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(243,188,210,.4)}
+  </style>
+  <section class="wsec" id="wsec" aria-labelledby="wh">
+    <h2 id="wh">19 желби за тебе</h2>
+    <p class="sub">Една за секоја твоја година. Допри ги срцата.</p>
+    <div class="hg" id="hg"></div>
+    <p class="wcnt" id="wcnt">Отворени: 0 од 19</p>
+    <button class="allb" id="allb">Отвори ги сите</button>
+    <ol class="wl" id="wl"></ol>
+  </section>
+  <section class="fin" id="fin" aria-live="polite">
+    <p class="l1">Среќен 19-ти роденден, љубов моја!</p>
+    <div class="big"><svg id="bigh" viewBox="-20 -18 40 36" aria-hidden="true"></svg><p class="name">Драгана</p></div>
+    <p class="l2">Никогаш нема да престанам да те сакам!</p>
+    <p class="hrow" aria-hidden="true">♥ ♥ ♥</p>
+    <button class="again" id="again">Почни од почеток</button>
+  </section>
 </main>
 
 <script>
@@ -278,11 +331,11 @@ function confetti(x,y,n,dir=-1.5708,spread=1.15,s0=180,s1=520){
 function heart(s){ctx.beginPath();ctx.moveTo(0,s*.35);ctx.bezierCurveTo(-s*.95,-s*.25,-s*.5,-s,0,-s*.45);ctx.bezierCurveTo(s*.5,-s,s*.95,-s*.25,0,s*.35);ctx.fill()}
 function star(s){ctx.beginPath();ctx.moveTo(0,-s);ctx.quadraticCurveTo(0,0,s,0);ctx.quadraticCurveTo(0,0,0,s);ctx.quadraticCurveTo(0,0,-s,0);ctx.quadraticCurveTo(0,0,0,-s);ctx.fill()}
 function xf(x,y,r){const c=Math.cos(r)*DPR,s=Math.sin(r)*DPR;ctx.setTransform(c,s,-s,c,x*DPR,y*DPR)}
-let last=performance.now(),T=0,fogT=0,hT=1.5,on=false;
+let last=performance.now(),T=0,fogT=0,hT=1.5,on=false,heartRate=1.3;
 function loop(now){
   const dt=Math.min(.1,Math.max(0,(now-last)/1000));last=now;T+=dt;
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
-  if(on&&!reduce){if((fogT-=dt)<=0){fogT=.8;if(smoke.length<190)addFog()}if((hT-=dt)<=0){hT=1.3;if(parts.length<170)addFloat()}}
+  if(on&&!reduce){if((fogT-=dt)<=0){fogT=.8;if(smoke.length<190)addFog()}if((hT-=dt)<=0){hT=heartRate;if(parts.length<220)addFloat()}}
   ctx.globalCompositeOperation='lighter';
   for(const p of spk){const a=Math.pow((Math.sin(T*p.sp+p.ph)+1)/2,4);if(a<.03)continue;ctx.globalAlpha=a*.95;ctx.fillStyle=p.c;xf(p.x*W,p.y*H,0);star(p.s)}
   ctx.globalCompositeOperation='source-over';
@@ -378,14 +431,35 @@ function celebrate(){
   party.classList.add('done');
   timers.push(setTimeout(()=>$('.letter').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'}),500));
   chars.forEach((c,i)=>timers.push(setTimeout(()=>c.classList.add('v'),900+i*step)));
-  timers.push(setTimeout(()=>{$('.orn').classList.add('v');$('#again').hidden=false},1500+chars.length*step));
+  timers.push(setTimeout(()=>{$('.orn').classList.add('v');$('#more').hidden=false},1500+chars.length*step));
 }
-$('#again').addEventListener('click',()=>{
-  timers.forEach(clearTimeout);timers=[];celebrated=false;
-  cands.forEach(c=>c.classList.remove('out'));cake.classList.remove('dim');lsvg.classList.remove('joy');
-  party.classList.remove('done');chars.forEach(c=>c.classList.remove('v'));$('.orn').classList.remove('v');$('#again').hidden=true;
-  cake.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
-});
+/* 19 wishes, one for each year */
+const WISHES=['Многу смеа, секој ден.','Здравје — за тебе и за сите што ги сакаш.','Сите испити положени со десетка.','Многу патувања — заедно.','Мирни ноќи и убави соништа.',
+  'Кафе во кревет секоја недела.','Пеперутки во стомакот — засекогаш.','Храброст за сè што ќе посакаш.','Луѓе околу тебе што те сакаат.','Мали радости на секој чекор.',
+  'Сонце кога ти треба.','Многу торти (и никогаш диета).','Сите твои соништа — остварени.','Прегратки секогаш кога ти се потребни.','Никогаш да не престанеш да се смееш толку убаво.',
+  'Песни што ќе те потсетуваат на нас.','Спокојство и среќа во срцето.','Многу изненадувања (како ова).','Мене — покрај тебе, секогаш.'];
+const HP='M20 34C6 24 0 16 3 9C6 2 15 1 20 8C25 1 34 2 37 9C40 16 34 24 20 34Z';
+const hg=$('#hg'),wl=$('#wl'),wcnt=$('#wcnt'),wsec=$('#wsec'),fin=$('#fin');let opened=0,finished=false;
+hg.innerHTML=WISHES.map((w,i)=>`<button class="hb" type="button" data-i="${i}" style="--d:${(-(i*.37)%2.6).toFixed(2)}s" aria-label="Желба ${i+1}"><svg viewBox="0 0 40 36"><path d="${HP}" fill="${['#ff5c95','#e2306f','#ff7aad','#d9437f'][i%4]}"/></svg><span>${i+1}</span></button>`).join('');
+function openWish(b){if(b.classList.contains('op'))return;b.classList.add('op');opened++;const i=+b.dataset.i;
+  const li=document.createElement('li');li.innerHTML=`<b>${i+1}.</b><span>${WISHES[i]}</span>`;li.style.order=i;wl.appendChild(li);
+  if(AC){const t=AC.currentTime;tone([84,86,88,91,93,96][opened%6],t,1,.09)}
+  const r=b.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,reduce?4:12,-1.5708,1.4,90,260);
+  wcnt.textContent=`Отворени: ${opened} од 19`;if(opened===19&&!finished){finished=true;$('#allb').hidden=true;timers.push(setTimeout(finale,1600))}}
+wl.style.display='grid';
+hg.addEventListener('click',e=>{const b=e.target.closest('.hb');if(b)openWish(b)});
+$('#allb').addEventListener('click',()=>{$('#allb').hidden=true;[...hg.children].filter(b=>!b.classList.contains('op')).forEach((b,k)=>timers.push(setTimeout(()=>openWish(b),k*170)))});
+$('#more').addEventListener('click',()=>{$('#more').hidden=true;wsec.classList.add('v');chime();setTimeout(()=>wsec.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}),100)});
+/* finale: a big heart made of small hearts, with her name inside */
+(function(){const pts=[],N=34;for(let k=0;k<N;k++){const t=k/N*2*Math.PI,x=16*Math.pow(Math.sin(t),3),y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));pts.push([x,y,k])}
+  $('#bigh').innerHTML=`<g transform="translate(0 2.5) scale(.62) translate(-20 -18)"><g class="bg"><path d="${HP}" fill="rgba(255,111,166,.14)"/></g></g>`+
+    pts.map(([x,y,k])=>`<g transform="translate(${x.toFixed(2)} ${(y-1).toFixed(2)})"><g class="sh" style="--d:${(k*.06).toFixed(2)}s"><path transform="scale(.06) translate(-20 -18)" d="${HP}" fill="${HC[k%4]}"/></g></g>`).join('')})();
+function finale(){fin.classList.add('v');lsvg.classList.add('joy');chime();heartRate=.35;
+  setTimeout(()=>fin.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}),150);
+  timers.push(setTimeout(()=>{const r=$('.big').getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,reduce?30:110,-1.5708,3.14,120,520)},2700));
+  timers.push(setTimeout(()=>{confetti(W*.08,H+10,reduce?10:46,-1.08,.32,420,820);confetti(W*.92,H+10,reduce?10:46,-2.06,.32,420,820);chime()},4200));
+  timers.push(setTimeout(()=>{if(musicOn){clearTimeout(songT);song()}},5200))}
+$('#again').addEventListener('click',()=>location.reload());
 }
 </script>
 </body>
