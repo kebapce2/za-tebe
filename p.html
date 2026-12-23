@@ -14,9 +14,9 @@
 /* All 23 cards land here. Each new card she scans gets the next prank; the 23rd new card she scans
    is sent to the real page, whatever its number. Progress is kept on her phone (localStorage). */
 (function(){
-  var CODES=['r7mq','x2kd','p9fw','h4zt','c8nv','m3jy','w6eb','t5ua','g2sx','k9hr','v4lp','n3qa','b8xe','z5ko','f2tj','y7wm','d4hu','s6pz','q9cv','j3rb','e8tk','u6dn','r4gm'],
-      ORDER=[1,11,2,19,14,5,12,7,16,20,4,13,22,8,15,6,18,3,21,17,9,10],
-      FIX={r7mq:1,x2kd:2,p9fw:3,h4zt:4,c8nv:5,m3jy:6,w6eb:7,t5ua:8,g2sx:9,k9hr:10,v4lp:'real',n3qa:11,b8xe:12,z5ko:13,f2tj:14,y7wm:15,d4hu:16,s6pz:17,q9cv:18,j3rb:19,e8tk:20,u6dn:21,r4gm:22};
+  var CODES=['r7mq','x2kd','p9fw','h4zt','c8nv','m3jy','w6eb','t5ua','g2sx','k9hr','v4lp','n3qa','b8xe','z5ko','f2tj','y7wm','d4hu','s6pz','q9cv','j3rb','e8tk','u6dn','r4gm','h7zq'],
+      ORDER=[1,11,2,19,14,5,12,7,16,20,4,13,22,8,15,6,23,18,3,21,17,9,10],
+      FIX={r7mq:1,x2kd:2,p9fw:3,h4zt:4,c8nv:5,m3jy:6,w6eb:7,t5ua:8,g2sx:9,k9hr:10,v4lp:'real',n3qa:11,b8xe:12,z5ko:13,f2tj:14,y7wm:15,d4hu:16,s6pz:17,q9cv:18,j3rb:19,e8tk:20,u6dn:21,r4gm:22,h7zq:23};
   var q=new URLSearchParams(location.search),k=(q.get('k')||'').toLowerCase(),s=null,m={},g;
   try{localStorage.setItem('zt_t','1');localStorage.removeItem('zt_t');s=localStorage}catch(e){}
   if(q.has('reset')){if(s){s.removeItem('zt_map');s.removeItem('zt_found')}window.__reset=true;return}
@@ -239,7 +239,7 @@ snd.addEventListener('click',()=>{muted=!muted;snd.classList.toggle('muted',mute
 document.addEventListener('visibilitychange',()=>{if(AC)(document.hidden?AC.suspend():AC.resume()).catch(()=>{})});
 
 /* how many decoys she has found (kept on her phone) */
-const KEY='zt_found',TOTAL=22;
+const KEY='zt_found',TOTAL=23;
 function found(){try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
 function verdict(id,title,line){
   const mp=window.__map;let n;
@@ -1167,13 +1167,113 @@ function g22(){
     await wait(2600);verdict(22,'Пфууу!','Вратата е скршена, воздухот е зелен, а подарокот не е тука. Пробај друг QR-⁠код (и отвори прозорец).')});
 }
 
+/* 23 — a calm "find the hidden heart" picture… then a JUMP SCARE. Then Matej laughing */
+function g23(){
+  const K='#5a2a1a',SK='#f2c09b';
+  const css=document.createElement('style');css.textContent=`
+  .ng{position:relative;width:min(86vw,340px);aspect-ratio:240/300;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);cursor:pointer}
+  .ng svg{width:100%;height:100%;display:block;transform-origin:50% 55%;transition:transform 9s linear}
+  .ng.zm svg{transform:scale(1.22)}
+  .ng::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 35%,rgba(10,0,20,.75));opacity:.35;transition:opacity 8s}
+  .ng.zm::after{opacity:1}
+  .tw{animation:tw 2.4s ease-in-out infinite}
+  @keyframes tw{50%{opacity:.25}}
+  .js{position:fixed;inset:0;z-index:9999;display:none;place-items:center;background:#000;overflow:hidden}
+  .js.on{display:grid;animation:strobe .12s steps(2) 8}
+  @keyframes strobe{0%{background:#000}50%{background:#5a0000}}
+  .js svg{width:min(112vw,76vh);height:auto;animation:lunge .9s cubic-bezier(.1,1.4,.3,1) both,qk .06s linear infinite}
+  @keyframes lunge{0%{transform:scale(.7)}35%{transform:scale(1.25)}100%{transform:scale(1.08)}}
+  @keyframes qk{50%{translate:6px -5px}}
+  .js.off svg{animation:drop .7s cubic-bezier(.5,0,.9,.4) forwards}
+  @keyframes drop{to{transform:translateY(130vh) rotate(25deg) scale(1)}}
+  .js.off{animation:fadeo .6s .45s forwards}
+  @keyframes fadeo{to{opacity:0;visibility:hidden}}
+  .lol{position:relative;width:min(76vw,290px);aspect-ratio:240/230;animation:rise .6s ease both}
+  .lol svg{width:100%;height:100%;display:block}
+  .lol .hd{transform-box:fill-box;transform-origin:50% 90%;animation:hah .22s ease-in-out infinite alternate}
+  @keyframes hah{to{transform:rotate(-5deg) translateY(-3px)}}
+  .big2{margin:0;font-family:"Great Vibes",cursive;font-size:clamp(42px,12vw,66px);line-height:1.05;color:#fff3f7;text-shadow:0 0 18px rgba(255,90,150,.8);text-wrap:balance;animation:rise .6s ease both}
+  `;document.head.appendChild(css);
+  st.innerHTML=`<p class="t" id="m">Некаде на оваа слика е скриено мало срце. Најди го! 💗</p>
+  <div class="ng" id="ng" role="button" aria-label="Мирна ноќна слика со скриено срце">
+    <svg viewBox="0 0 240 300">
+      <defs><linearGradient id="sk23" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1140"/><stop offset=".6" stop-color="#5a2a6e"/><stop offset="1" stop-color="#b85c8a"/></linearGradient>
+        <radialGradient id="mn23"><stop offset="0" stop-color="#fff8e6"/><stop offset=".6" stop-color="#ffe9b8"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/></radialGradient></defs>
+      <rect width="240" height="300" fill="url(#sk23)"/>
+      <circle cx="176" cy="62" r="40" fill="url(#mn23)" opacity=".5"/><circle cx="176" cy="62" r="20" fill="#fff4d6"/><circle cx="169" cy="57" r="4" fill="#f0dfb4"/><circle cx="182" cy="68" r="3" fill="#f0dfb4"/>
+      ${Array.from({length:26},(_,i)=>{const x=(i*53+17)%236,y=(i*37+11)%150,r=i%4?1:1.7;return`<circle class="${i%3?'':'tw'}" style="animation-delay:${(i%7)*.3}s" cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`}).join('')}
+      <path d="M0 200Q60 150 120 190T240 175V300H0Z" fill="#3a1f4f"/>
+      <path d="M0 232Q70 196 140 226T240 216V300H0Z" fill="#2a1540"/>
+      ${[[30,198],[62,186],[206,182]].map(([x,y])=>`<g transform="translate(${x} ${y})"><rect x="-2" y="0" width="4" height="22" fill="#1d0f2c"/><path d="M0-28L14 4H-14Z" fill="#1d0f2c"/><path d="M0-16L16 12H-16Z" fill="#1d0f2c"/></g>`).join('')}
+      ${Array.from({length:22},(_,i)=>{const x=(i*41+9)%232+4,y=244+(i*29)%50,c=['#ff8fb8','#ffd1e2','#c9a7ff','#ffe39a'][i%4];return`<g transform="translate(${x} ${y})"><path d="M0 0V9" stroke="#3d6b3a" stroke-width="1.2"/><circle r="3" fill="${c}"/><circle r="1.1" fill="#fff6c9"/></g>`}).join('')}
+    </svg>
+  </div>
+  <p class="small" id="hint" style="opacity:.75">Гледај внимателно… 👀</p>
+  <div class="js" id="js" aria-hidden="true">
+    <svg viewBox="0 0 300 340">
+      <defs><radialGradient id="fc23" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#dfe6d2"/><stop offset=".7" stop-color="#9aa58a"/><stop offset="1" stop-color="#4a5240"/></radialGradient>
+        <radialGradient id="ey23"><stop offset="0" stop-color="#fff2a8"/><stop offset=".25" stop-color="#ff2a00"/><stop offset="1" stop-color="#200000"/></radialGradient></defs>
+      <path d="M150 8C64 8 26 80 30 160C34 250 90 330 150 334C210 330 266 250 270 160C274 80 236 8 150 8Z" fill="url(#fc23)"/>
+      <path d="M150 8C100 10 70 40 60 70Q100 40 150 46Q200 40 240 70C230 40 200 10 150 8Z" fill="#1a1410"/>
+      <path d="M60 70l-14 40M80 56l-8 30M220 60l14 36M240 70l10 30" stroke="#1a1410" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="100" cy="148" rx="40" ry="46" fill="#0b0605"/><ellipse cx="200" cy="148" rx="40" ry="46" fill="#0b0605"/>
+      <circle cx="102" cy="152" r="17" fill="url(#ey23)"/><circle cx="198" cy="152" r="17" fill="url(#ey23)"/>
+      <circle cx="102" cy="152" r="4" fill="#fff"/><circle cx="198" cy="152" r="4" fill="#fff"/>
+      <path d="M62 110L132 132M238 110L168 132" stroke="#1a1410" stroke-width="9" stroke-linecap="round"/>
+      <path d="M140 190L150 214L160 190" fill="#3a3a30"/>
+      <path d="M78 236Q150 210 222 236Q214 318 150 322Q86 318 78 236Z" fill="#120404"/>
+      <path d="M84 240L96 268L108 236L120 270L132 230L144 272L156 230L168 272L180 232L192 268L204 236L216 266L222 238Q150 214 78 238Z" fill="#efe9cf"/>
+      <path d="M96 318L104 290L116 316L128 288L140 320L152 286L164 320L176 288L188 316L198 292L206 312Q150 334 96 318Z" fill="#efe9cf"/>
+      <path d="M44 120q-8 40 6 70M256 120q8 40-6 70M118 46l6 22-8 14M196 52l-4 20 10 10" stroke="#56604a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>`;
+  const ng=$('#ng',st),m=$('#m',st),hint=$('#hint',st),js=$('#js',st);document.body.appendChild(js);let taps=0,gone=false,loop=null,t1=null;
+  /* gentle music box */
+  const mel=[76,79,83,84,83,79,76,79,81,79,76,74];let mi=0;
+  function box(){const t=now(),f=hz(mel[mi++%mel.length]);osc('sine',f,f,t,1.1,.09,.004);osc('sine',f*2,f*2,t,.4,.025,.004)}
+  loop=setInterval(box,430);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>ng.classList.add('zm')));
+  function scream(){if(!AC)return;const t=now(),g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.55,t+.02);g.gain.setValueAtTime(.55,t+1.1);g.gain.exponentialRampToValueAtTime(.0001,t+1.7);g.connect(bus);
+    const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=13;lg.gain.value=60;lfo.connect(lg);
+    [0,7,-9,15].forEach((d,i)=>{const o=AC.createOscillator(),bp=AC.createBiquadFilter();o.type=i%2?'square':'sawtooth';o.detune.value=d*10;
+      o.frequency.setValueAtTime(520,t);o.frequency.exponentialRampToValueAtTime(1350,t+.25);o.frequency.exponentialRampToValueAtTime(980,t+1.6);lg.connect(o.frequency);
+      bp.type='bandpass';bp.frequency.value=1600;bp.Q.value=.9;o.connect(bp);bp.connect(g);o.start(t);o.stop(t+1.75)});
+    lfo.start(t);lfo.stop(t+1.75);
+    nz(t,1.3,'highpass',3000,1600,.45);nz(t,.5,'lowpass',400,60,.9);osc('sine',90,32,t,.9,.9,.003);osc('sawtooth',62,40,t,1.2,.35,.003)}
+  function laugh(){const t=now();for(let i=0;i<6;i++){const s=t+i*.19;nz(s,.08,'bandpass',900,700,.22,3);osc('triangle',330-i*12,260-i*12,s,.15,.16,.01)}}
+  const vib=p=>{try{if(navigator.vibrate)navigator.vibrate(p)}catch(_){}};
+  async function boo(){if(gone)return;gone=true;clearInterval(loop);clearTimeout(t1);
+    js.classList.add('on');scream();vib([350,60,350,60,600]);jolt(st);
+    await wait(1700);js.classList.add('off');
+    st.innerHTML=`<p class="big2" id="m">Те исплашив! 😂</p>
+    <div class="lol" role="img" aria-label="Матеј се смее">
+      <svg viewBox="0 0 240 230">
+        <rect x="70" y="150" width="100" height="80" rx="30" fill="#e2306f"/><path d="M98 154Q120 166 142 154" fill="none" stroke="#b81d55" stroke-width="3"/>
+        <g class="hd"><circle cx="120" cy="118" r="38" fill="${SK}"/><path d="M82 112Q86 72 122 74Q158 74 159 112Q150 90 122 92Q96 90 82 112Z" fill="${K}"/>
+          <ellipse cx="98" cy="130" rx="8" ry="4.5" fill="#ff8fb0" opacity=".75"/><ellipse cx="142" cy="130" rx="8" ry="4.5" fill="#ff8fb0" opacity=".75"/>
+          <path d="M100 116q8-8 16 0M124 116q8-8 16 0" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M104 132Q120 156 136 132Z" fill="#5a1a1a"/><path d="M108 134Q120 140 132 134" stroke="#fff" stroke-width="3" fill="none"/>
+          <path d="M90 120q-6 6-4 12M150 120q6 6 4 12" stroke="#7fd0ff" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+        <g><rect x="56" y="10" width="128" height="40" rx="14" fill="#fff" stroke="#ff6fa6" stroke-width="2.5"/><path d="M112 49L120 64L128 49Z" fill="#fff" stroke="#ff6fa6" stroke-width="2.5" stroke-linejoin="round"/><path d="M113 47H127" stroke="#fff" stroke-width="4"/>
+          <text x="120" y="31" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="21" fill="#7a1238">Матеј</text><text x="120" y="45" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="12" fill="#a0466a">(тоа сум јас)</text></g>
+      </svg></div>
+    <p class="t">Хахахаха! Требаше да ти го видам лицето! 😈</p>`;
+    laugh();setTimeout(laugh,1300);
+    await wait(900);js.remove();
+    await wait(1700);verdict(23,'БУУУ!','Срцето не беше на сликата, а ни подарокот. Смири се, вдиши длабоко и пробај друг QR-⁠код.')}
+  ng.addEventListener('click',()=>{taps++;S.tick();
+    if(taps===1){m.textContent='Не, не е тука… приближи се до екранот. 👀';hint.textContent='Уште малку поблиску…';clearTimeout(t1);t1=setTimeout(boo,3800);return}
+    boo()});
+  t1=setTimeout(()=>{m.textContent='Приближи се до екранот… тука е некаде. 👀';t1=setTimeout(boo,3500)},6000);
+}
+
 /* which prank this QR opens */
 const GAGS={1:['Имам торта само за тебе…','Запали ги свеќичките',g1],2:['Те чека една наша слика…','Покажи ја',g2],3:['Пред подарокот, мал тест…','Почни',g3],4:['Имам нешто само за тебе…','Отвори го подарокот',g4],5:['Еве го изненадувањето…','Вчитај',g5],
   6:['Подготвена ли си?','Да!',g6],7:['Изгребај и освој подарок…','Земи гребенка',g7],8:['Еве едно колаче за тебе…','Земи го',g8],9:['Една мала магија за тебе…','Гледај',g9],10:['Свири ми нешто…','Седни на пијаното',g10],
   11:['Тајниот сеф е твој…','Отвори го сефот',g11],12:['Подарокот си има чувар…','Запознај го',g12],13:['Добредојде во квизот!','Почни го квизот',g13],14:['Подарокот е во едно балонче…','Пушти ги балоните',g14],
   15:['Едно цвеќе само за тебе…','Земи го цвеќето',g15],16:['Некој те бара…','Види кој',g16],17:['Само едно правило…','Во ред',g17],18:['Ајде да играме игра…','Играј',g18],
-  19:['Подарокот едвај те чека…','Отвори го',g19],20:['Подарокот треба малку да се среди…','Среди го',g20],21:['Длабоко вдиши… подарокот доаѓа.','Вдиши',g21],22:['Подарокот е зад една врата…','Оди до вратата',g22]};
-if(window.__reset){$('#ih').textContent='Ловот е ресетиран.';$('#go').classList.add('hide');$('.small').textContent='Сите 23 QR-⁠кода се повторно нескенирани. Вистинскиот ќе се отвори последен.'}
+  19:['Подарокот едвај те чека…','Отвори го',g19],20:['Подарокот треба малку да се среди…','Среди го',g20],21:['Длабоко вдиши… подарокот доаѓа.','Вдиши',g21],22:['Подарокот е зад една врата…','Оди до вратата',g22],23:['Една мирна слика за тебе…','Погледни ја',g23]};
+if(window.__reset){$('#ih').textContent='Ловот е ресетиран.';$('#go').classList.add('hide');$('.small').textContent='Сите 24 QR-⁠кода се повторно нескенирани. Вистинскиот ќе се отвори последен.'}
 const[ih,bt,run]=GAGS[window.__gag]||GAGS[1];
 if(!window.__reset){$('#ih').textContent=ih;$('#go').textContent=bt}
 $('#go').addEventListener('click',()=>{initAudio();S.pop();const[x,y]=pt($('.gift'),.45);sparks(x,y,20);puffs(x,y,24,PINK,{sp:160,up:120,r:[20,40],g:[60,120],life:[1.4,2.2],a:.5});
