@@ -11,12 +11,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&display=swap">
 <script>
-/* All 23 cards land here. Each new card she scans gets the next prank; the 23rd new card she scans
+/* All 50 cards land here. Each new card she scans gets the next prank; the 50th new card she scans
    is sent to the real page, whatever its number. Progress is kept on her phone (localStorage). */
 (function(){
-  var CODES=['r7mq','x2kd','p9fw','h4zt','c8nv','m3jy','w6eb','t5ua','g2sx','k9hr','v4lp','n3qa','b8xe','z5ko','f2tj','y7wm','d4hu','s6pz','q9cv','j3rb','e8tk','u6dn','r4gm','h7zq'],
-      ORDER=[1,11,2,19,14,5,12,7,16,20,4,13,22,8,15,6,23,18,3,21,17,9,10],
-      FIX={r7mq:1,x2kd:2,p9fw:3,h4zt:4,c8nv:5,m3jy:6,w6eb:7,t5ua:8,g2sx:9,k9hr:10,v4lp:'real',n3qa:11,b8xe:12,z5ko:13,f2tj:14,y7wm:15,d4hu:16,s6pz:17,q9cv:18,j3rb:19,e8tk:20,u6dn:21,r4gm:22,h7zq:23};
+  var CODES=['r7mq','x2kd','p9fw','h4zt','c8nv','m3jy','w6eb','t5ua','g2sx','k9hr','v4lp','n3qa','b8xe','z5ko','f2tj','y7wm','d4hu','s6pz','q9cv','j3rb','e8tk','u6dn','r4gm','h7zq','w6nz','x2rh','x2fd','n9hp','u3vh','a5qj','f8fc','e9ee','a2gg','f4km','g5fz','g8ka','n8fe','j3mk','w2wy','z7ck','n6sz','m4ss','z4bj','a7pa','u8np','v2rb','z4wg','d5rn','t7tj','r3vn'],
+      ORDER=[1,24,11,30,2,26,19,36,14,43,5,33,12,40,7,28,16,44,20,27,4,34,13,47,22,37,8,29,15,48,6,31,23,49,18,41,3,45,21,32,17,46,9,35,10,38,42,39,25],
+      FIX={r7mq:1,x2kd:2,p9fw:3,h4zt:4,c8nv:5,m3jy:6,w6eb:7,t5ua:8,g2sx:9,k9hr:10,v4lp:'real',n3qa:11,b8xe:12,z5ko:13,f2tj:14,y7wm:15,d4hu:16,s6pz:17,q9cv:18,j3rb:19,e8tk:20,u6dn:21,r4gm:22,h7zq:23,w6nz:24,x2rh:25,x2fd:26,n9hp:27,u3vh:28,a5qj:29,f8fc:30,e9ee:31,a2gg:32,f4km:33,g5fz:34,g8ka:35,n8fe:36,j3mk:37,w2wy:38,z7ck:39,n6sz:40,m4ss:41,z4bj:42,a7pa:43,u8np:44,v2rb:45,z4wg:46,d5rn:47,t7tj:48,r3vn:49};
   var q=new URLSearchParams(location.search),k=(q.get('k')||'').toLowerCase(),s=null,m={},g;
   try{localStorage.setItem('zt_t','1');localStorage.removeItem('zt_t');s=localStorage}catch(e){}
   if(q.has('reset')){if(s){s.removeItem('zt_map');s.removeItem('zt_found')}window.__reset=true;return}
@@ -98,6 +98,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
   <p class="small">Засили го звукот</p>
 </section>
 <main class="scr hide" id="st"></main>
+<script src="p2.js"></script>
 
 <script>
 {
@@ -239,7 +240,7 @@ snd.addEventListener('click',()=>{muted=!muted;snd.classList.toggle('muted',mute
 document.addEventListener('visibilitychange',()=>{if(AC)(document.hidden?AC.suspend():AC.resume()).catch(()=>{})});
 
 /* how many decoys she has found (kept on her phone) */
-const KEY='zt_found',TOTAL=23;
+const KEY='zt_found',TOTAL=49;
 function found(){try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
 function verdict(id,title,line){
   const mp=window.__map;let n;
@@ -1273,7 +1274,8 @@ const GAGS={1:['Имам торта само за тебе…','Запали г�
   11:['Тајниот сеф е твој…','Отвори го сефот',g11],12:['Подарокот си има чувар…','Запознај го',g12],13:['Добредојде во квизот!','Почни го квизот',g13],14:['Подарокот е во едно балонче…','Пушти ги балоните',g14],
   15:['Едно цвеќе само за тебе…','Земи го цвеќето',g15],16:['Некој те бара…','Види кој',g16],17:['Само едно правило…','Во ред',g17],18:['Ајде да играме игра…','Играј',g18],
   19:['Подарокот едвај те чека…','Отвори го',g19],20:['Подарокот треба малку да се среди…','Среди го',g20],21:['Длабоко вдиши… подарокот доаѓа.','Вдиши',g21],22:['Подарокот е зад една врата…','Оди до вратата',g22],23:['Една мирна слика за тебе…','Погледни ја',g23]};
-if(window.__reset){$('#ih').textContent='Ловот е ресетиран.';$('#go').classList.add('hide');$('.small').textContent='Сите 24 QR-⁠кода се повторно нескенирани. Вистинскиот ќе се отвори последен.'}
+if(window.G2)Object.assign(GAGS,window.G2({$,st,S,B19,R,now,osc,nz,hz,wait,verdict,jolt,rainEmoji,burst,pt}));
+if(window.__reset){$('#ih').textContent='Ловот е ресетиран.';$('#go').classList.add('hide');$('.small').textContent='Сите 50 QR-⁠кода се повторно нескенирани. Вистинскиот ќе се отвори последен.'}
 const[ih,bt,run]=GAGS[window.__gag]||GAGS[1];
 if(!window.__reset){$('#ih').textContent=ih;$('#go').textContent=bt}
 $('#go').addEventListener('click',()=>{initAudio();S.pop();const[x,y]=pt($('.gift'),.45);sparks(x,y,20);puffs(x,y,24,PINK,{sp:160,up:120,r:[20,40],g:[60,120],life:[1.4,2.2],a:.5});
