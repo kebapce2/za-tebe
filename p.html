@@ -252,7 +252,7 @@ function verdict(id,title,line){
     <p class="vsm">${n>=TOTAL?(mp?`Скенирани QR-⁠кодови: ${n} од ${ALL}. Остана уште еден — тој е вистинскиот!`:`Ги најде сите ${TOTAL} лажни. Остана уште само вистинскиот!`):`Скенирани QR-⁠кодови: ${n} од ${ALL}. Вистинскиот е уште скриен…`}</p>
     <p class="next">Побарај друг QR-⁠код</p>
     <button class="btn ghost" type="button">Пробај пак</button>`;
-  st.appendChild(card);$('button',card).onclick=()=>location.reload();S.ding(91);
+  if(window.VF)window.VF(id,card);st.appendChild(card);$('button',card).onclick=()=>location.reload();S.ding(91);
   setTimeout(()=>card.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'}),300);
 }
 
