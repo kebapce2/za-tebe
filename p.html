@@ -19,7 +19,7 @@
       FIX={r7mq:1,x2kd:2,p9fw:3,h4zt:4,c8nv:5,m3jy:6,w6eb:7,t5ua:8,g2sx:9,k9hr:10,v4lp:'real',n3qa:11,b8xe:12,z5ko:13,f2tj:14,y7wm:15,d4hu:16,s6pz:17,q9cv:18,j3rb:19,e8tk:20,u6dn:21,r4gm:22,h7zq:23,w6nz:24,x2rh:25,x2fd:26,n9hp:27,u3vh:28,a5qj:29,f8fc:30,e9ee:31,a2gg:32,f4km:33,g5fz:34,g8ka:35,n8fe:36,j3mk:37,w2wy:38,z7ck:39,n6sz:40,m4ss:41,z4bj:42,a7pa:43,u8np:44,v2rb:45,z4wg:46,d5rn:47,t7tj:48,r3vn:49};
   var q=new URLSearchParams(location.search),k=(q.get('k')||'').toLowerCase(),s=null,m={},g;
   try{localStorage.setItem('zt_t','1');localStorage.removeItem('zt_t');s=localStorage}catch(e){}
-  if(q.has('reset')){if(s){s.removeItem('zt_map');s.removeItem('zt_found')}window.__reset=true;return}
+  window.__ord=ORDER;if(q.has('reset')){if(s){s.removeItem('zt_map');s.removeItem('zt_found')}window.__reset=true;return}
   if(s){try{m=JSON.parse(s.getItem('zt_map')||'{}')||{}}catch(e){m={}}}
   if(s&&CODES.indexOf(k)>=0){
     if(!(k in m)){var used=[],nx=null,c,i;for(c in m)used.push(m[c]);for(i=0;i<ORDER.length;i++){if(used.indexOf(ORDER[i])<0){nx=ORDER[i];break}}
@@ -106,6 +106,8 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 const $=(s,r=document)=>r.querySelector(s);
 const R=(a,b)=>a+Math.random()*(b-a);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
+/* long pauses never end before the caption on screen can be read */
+const waitR=ms=>{const m=window.__mt;return wait(ms<1000||!m?ms:Math.max(ms,Math.min(5200,500+52*m[1])-(Date.now()-m[0])))};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cv=$('#fx'),ctx=cv.getContext('2d'),lsvg=$('#lights'),wires=$('#wires'),bulbs=$('#bulbs'),st=$('#st'),snd=$('#snd');
 const LC=['#ffd58a','#ff8fbf','#fff1d6','#ff6fa6'],HC=['#ff5c95','#ff8fbf','#ffd3e4','#e2306f'];
@@ -248,12 +250,12 @@ function verdict(id,title,line){
   if(mp)n=Object.values(mp).filter(v=>v!=='real').length;
   else{const f=found();if(!f.includes(id))f.push(id);try{localStorage.setItem(KEY,JSON.stringify(f))}catch(e){}n=f.length}
   n=Math.min(TOTAL,n);const ALL=TOTAL+1,card=document.createElement('section');card.className='verdict';
-  card.innerHTML=`<p class="h g">${title}</p><p class="t">${line}</p>
+  card.innerHTML=`<p class="h g">${title}</p><p class="t">${line.replace(/ (Пробај друг|(Вистинскиот п|П)одарокот е на друг) QR-\u2060?код\.$/,'')}</p>
     <div class="tally" role="img" aria-label="Скенирани ${n} од ${ALL} QR-⁠кода">${Array.from({length:ALL},(_,i)=>`<svg viewBox="0 0 40 36"><path d="${HEART}" ${i===ALL-1?'fill="rgba(255,213,138,.12)" stroke="#ffd58a" stroke-width="2.4" stroke-dasharray="3.5 2.5"':i<n?'fill="#ff6fa6"':'fill="none" stroke="rgba(255,213,138,.55)" stroke-width="2"'}/></svg>`).join('')}</div>
-    <p class="vsm">${n>=TOTAL?(mp?`Скенирани QR-⁠кодови: ${n} од ${ALL}. Остана уште еден — тој е вистинскиот!`:`Ги најде сите ${TOTAL} лажни. Остана уште само вистинскиот!`):`Скенирани QR-⁠кодови: ${n} од ${ALL}. Вистинскиот е уште скриен…`}</p>
+    <p class="vsm">${n>=TOTAL?(mp?`Скенирани QR-⁠кодови: ${n} од ${ALL}. Остана уште само еден, вистинскиот!`:`Ги најде сите ${TOTAL} лажни. Остана уште само вистинскиот!`):`Најдени картички: ${n} од ${ALL}. Вистинскиот подарок е уште скриен…`}</p>
     <p class="next">Побарај друг QR-⁠код</p>
-    <button class="btn ghost" type="button">Пробај пак</button>`;
-  if(window.VF)window.VF(id,card);st.appendChild(card);$('button',card).onclick=()=>location.reload();S.ding(91);
+    <button class="btn ghost" type="button">Одиграј ја пак</button>`;
+  if(window.RZ)window.RZ(card,n);if(window.VF)window.VF(id,card);st.appendChild(card);$('button',card).onclick=()=>location.reload();S.ding(91);
   setTimeout(()=>card.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'}),300);
 }
 
@@ -1194,7 +1196,7 @@ function g23(){
   @keyframes hah{to{transform:rotate(-5deg) translateY(-3px)}}
   .big2{margin:0;font-family:"Great Vibes",cursive;font-size:clamp(42px,12vw,66px);line-height:1.05;color:#fff3f7;text-shadow:0 0 18px rgba(255,90,150,.8);text-wrap:balance;animation:rise .6s ease both}
   `;document.head.appendChild(css);
-  st.innerHTML=`<p class="t" id="m">Некаде на оваа слика е скриено мало срце. Најди го! 💗</p>
+  st.innerHTML=`<p class="t ms" id="m">Некаде на оваа слика е скриено мало срце. Најди го! 💗</p>
   <div class="ng" id="ng" role="button" aria-label="Мирна ноќна слика со скриено срце">
     <svg viewBox="0 0 240 300">
       <defs><linearGradient id="sk23" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1140"/><stop offset=".6" stop-color="#5a2a6e"/><stop offset="1" stop-color="#b85c8a"/></linearGradient>
@@ -1271,8 +1273,8 @@ const GAGS={1:['Имам торта само за тебе…','Запали г�
   11:['Тајниот сеф е твој…','Отвори го сефот',g11],12:['Подарокот си има чувар…','Запознај го',g12],13:['Добредојде во квизот!','Почни го квизот',g13],14:['Подарокот е во едно балонче…','Пушти ги балоните',g14],
   15:['Едно цвеќе само за тебе…','Земи го цвеќето',g15],16:['Некој те бара…','Види кој',g16],17:['Само едно правило…','Во ред',g17],18:['Ајде да играме игра…','Играј',g18],
   19:['Подарокот едвај те чека…','Отвори го',g19],20:['Подарокот треба малку да се среди…','Среди го',g20],21:['Длабоко вдиши… подарокот доаѓа.','Вдиши',g21],22:['Подарокот е зад една врата…','Оди до вратата',g22],23:['Една мирна слика за тебе…','Погледни ја',g23]};
-if(window.G2)Object.assign(GAGS,window.G2({$,st,S,B19,R,now,osc,nz,hz,wait,verdict,jolt,rainEmoji,burst,pt}));
-if(window.G3&&window.KT)Object.assign(GAGS,window.G3({$,st,S,B19,R,now,osc,nz,hz,wait,verdict,jolt,rainEmoji,burst,pt,puffs,GREEN,GREY}));
+if(window.G2)Object.assign(GAGS,window.G2({$,st,S,B19,R,now,osc,nz,hz,wait:waitR,verdict,jolt,rainEmoji,burst,pt}));
+if(window.G3&&window.KT)Object.assign(GAGS,window.G3({$,st,S,B19,R,now,osc,nz,hz,wait:waitR,verdict,jolt,rainEmoji,burst,pt,puffs,GREEN,GREY}));
 if(window.__reset){$('#ih').textContent='Ловот е ресетиран.';$('#go').classList.add('hide');$('.small').textContent='Сите 50 QR-⁠кода се повторно нескенирани. Вистинскиот ќе се отвори последен.'}
 const[ih,bt,run]=GAGS[window.__gag]||GAGS[1];
 if(!window.__reset){$('#ih').textContent=ih;$('#go').textContent=bt}
