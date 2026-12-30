@@ -19,7 +19,7 @@
       FIX={r7mq:1,x2kd:2,p9fw:3,h4zt:4,c8nv:5,m3jy:6,w6eb:7,t5ua:8,g2sx:9,k9hr:10,v4lp:'real',n3qa:11,b8xe:12,z5ko:13,f2tj:14,y7wm:15,d4hu:16,s6pz:17,q9cv:18,j3rb:19,e8tk:20,u6dn:21,r4gm:22,h7zq:23,w6nz:24,x2rh:25,x2fd:26,n9hp:27,u3vh:28,a5qj:29,f8fc:30,e9ee:31,a2gg:32,f4km:33,g5fz:34,g8ka:35,n8fe:36,j3mk:37,w2wy:38,z7ck:39,n6sz:40,m4ss:41,z4bj:42,a7pa:43,u8np:44,v2rb:45,z4wg:46,d5rn:47,t7tj:48,r3vn:49};
   var q=new URLSearchParams(location.search),k=(q.get('k')||'').toLowerCase(),s=null,m={},g;
   try{localStorage.setItem('zt_t','1');localStorage.removeItem('zt_t');s=localStorage}catch(e){}
-  window.__ord=ORDER;if(q.has('reset')){if(s){s.removeItem('zt_map');s.removeItem('zt_found')}window.__reset=true;return}
+  window.__ord=ORDER;if(q.has('reset')){if(s){s.removeItem('zt_map');s.removeItem('zt_found');s.removeItem('zt_half');s.removeItem('zt_alb')}window.__reset=true;return}
   if(s){try{m=JSON.parse(s.getItem('zt_map')||'{}')||{}}catch(e){m={}}}
   if(s&&CODES.indexOf(k)>=0){
     if(!(k in m)){var used=[],nx=null,c,i;for(c in m)used.push(m[c]);for(i=0;i<ORDER.length;i++){if(used.indexOf(ORDER[i])<0){nx=ORDER[i];break}}

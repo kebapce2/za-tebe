@@ -220,6 +220,15 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
   .wl b{flex:none;min-width:1.6em;font-style:normal;color:var(--gold)}
   .wcnt{margin:14px 0 0;font-size:17px;color:var(--soft)}
   .allb{margin-top:10px;padding:8px 16px;border:0;background:none;color:var(--soft);font-style:italic;font-size:17px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(243,188,210,.4)}
+  #half{position:fixed;inset:0;z-index:5;display:none;background:radial-gradient(80% 60% at 100% 42%,#7a1d4a,#12060d 75%);animation:rise .8s ease both}
+  #half.on{display:block}
+  #half svg{position:absolute;right:0;top:18%;height:260px;width:140px;overflow:visible;animation:hbt 1.3s ease-in-out infinite;transform-origin:100% 50%}
+  @keyframes hbt{0%,45%,100%{transform:scale(1)}20%{transform:scale(1.05)}}
+  #half div{position:absolute;left:22px;right:22px;top:calc(18% + 290px);display:grid;gap:10px;justify-items:center}
+  #half p{margin:0;text-align:center;font-style:italic;font-size:clamp(20px,5.4vw,24px);line-height:1.28;color:#fff3f8;text-wrap:balance}
+  #half .a{position:absolute;left:22px;top:calc(18% + 60px);width:calc(100% - 180px);text-align:left;font-family:"Great Vibes",cursive;font-style:normal;font-size:clamp(34px,9.5vw,44px);line-height:1.05;color:#ffd58a}
+  @media(max-height:700px){#half svg,#half .a{top:9%}#half .a{top:calc(9% + 60px)}#half div{top:calc(9% + 275px)}}
+  .hgo{margin:18px 0 4px;animation:pulse 2.4s ease-in-out infinite,rise 1s ease both}
   .fin{display:none;width:min(100%,600px);margin-top:30px;padding:10px 6px 20px}
   .fin.v{display:grid;justify-items:center;gap:6px;animation:rise 1.2s ease both}
   .fin .l1{margin:0;font-family:"Great Vibes",cursive;font-size:clamp(36px,10vw,56px);line-height:1.1;color:#ffe4ee;text-wrap:balance;filter:drop-shadow(0 0 14px rgba(255,111,166,.6))}
@@ -252,9 +261,11 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
     <div class="big"><svg id="bigh" viewBox="-20 -18 40 36" aria-hidden="true"></svg><p class="name">Драгана</p></div>
     <p class="l2">Никогаш нема да престанам да те сакам!</p>
     <p class="hrow" aria-hidden="true">♥ ♥ ♥</p>
+    <button class="more hgo" id="hgo" hidden>Чекај… ова не е сè ♥</button>
     <button class="again" id="again">Почни од почеток</button>
   </section>
 </main>
+<section id="half" aria-label="Последното срце"><svg viewBox="0 0 140 260" aria-hidden="true"><path d="M140 252C-60 130 -8 10 66 10C104 10 130 34 140 62Z" fill="#e2306f" stroke="#ff9cc3" stroke-width="5" stroke-linejoin="round"/><path d="M36 74Q46 46 74 42" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/></svg><p class="a">Ова срце е само половина</p><div><p>Другата половина е на <b>златната картичка</b>.<br>Прислони ја десната страна од телефонот до неа, за да се состават.</p><p>Потоа скенирај ја.</p><button class="again" id="hbk" type="button">Назад кон големото срце</button></div></section>
 
 <script>
 {
@@ -424,7 +435,7 @@ const msg=$('#msg'),TEXT=msg.textContent.trim();
 msg.setAttribute('aria-label',TEXT);
 msg.innerHTML=TEXT.split(' ').map(w=>`<span class="w" aria-hidden="true">${[...w].map(ch=>`<span class="c">${ch}</span>`).join('')}</span>`).join(' ');
 const chars=[...msg.querySelectorAll('.c')],step=reduce?0:52;
-function celebrate(){
+function celebrate(){try{localStorage.setItem('zt_half','1')}catch(e){}
   if(celebrated)return;celebrated=true;chime();lsvg.classList.add('joy');
   const r=cake.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height*.28,reduce?30:90);
   timers.push(setTimeout(()=>{confetti(W*.08,H+10,reduce?10:42,-1.08,.32,420,820);confetti(W*.92,H+10,reduce?10:42,-2.06,.32,420,820)},300));
@@ -458,7 +469,10 @@ function finale(){fin.classList.add('v');lsvg.classList.add('joy');chime();heart
   setTimeout(()=>fin.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}),150);
   timers.push(setTimeout(()=>{const r=$('.big').getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,reduce?30:110,-1.5708,3.14,120,520)},2700));
   timers.push(setTimeout(()=>{confetti(W*.08,H+10,reduce?10:46,-1.08,.32,420,820);confetti(W*.92,H+10,reduce?10:46,-2.06,.32,420,820);chime()},4200));
-  timers.push(setTimeout(()=>{if(musicOn){clearTimeout(songT);song()}},5200))}
+  timers.push(setTimeout(()=>{if(musicOn){clearTimeout(songT);song()}},5200));
+  timers.push(setTimeout(()=>{$('#hgo').hidden=false;$('#hgo').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})},8200))}
+$('#hgo').addEventListener('click',()=>{chime();$('#half').classList.add('on')});
+$('#hbk').addEventListener('click',()=>$('#half').classList.remove('on'));
 $('#again').addEventListener('click',()=>location.reload());
 }
 </script>
