@@ -11,22 +11,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&display=swap">
 <script>
-/* All 50 cards land here. Each new card she scans gets the next prank; the 50th new card she scans
-   is sent to the real page, whatever its number. Progress is kept on her phone (localStorage). */
+/* All 51 cards land here. Each new card she scans gets the next prank; the 50th new card she scans
+   is sent to the real page and the 51st to the album, whichever cards they are. Progress is kept on her phone (localStorage). */
 (function(){
-  var CODES=['r7mq','x2kd','p9fw','h4zt','c8nv','m3jy','w6eb','t5ua','g2sx','k9hr','v4lp','n3qa','b8xe','z5ko','f2tj','y7wm','d4hu','s6pz','q9cv','j3rb','e8tk','u6dn','r4gm','h7zq','w6nz','x2rh','x2fd','n9hp','u3vh','a5qj','f8fc','e9ee','a2gg','f4km','g5fz','g8ka','n8fe','j3mk','w2wy','z7ck','n6sz','m4ss','z4bj','a7pa','u8np','v2rb','z4wg','d5rn','t7tj','r3vn'],
+  var CODES=['r7mq','x2kd','p9fw','h4zt','c8nv','m3jy','w6eb','t5ua','g2sx','k9hr','v4lp','n3qa','b8xe','z5ko','f2tj','y7wm','d4hu','s6pz','q9cv','j3rb','e8tk','u6dn','r4gm','h7zq','w6nz','x2rh','x2fd','n9hp','u3vh','a5qj','f8fc','e9ee','a2gg','f4km','g5fz','g8ka','n8fe','j3mk','w2wy','z7ck','n6sz','m4ss','z4bj','a7pa','u8np','v2rb','z4wg','d5rn','t7tj','r3vn','k6sw'],
       ORDER=[1,24,11,30,2,26,19,36,14,43,5,33,12,40,7,28,16,44,20,27,4,34,13,47,22,37,8,29,15,48,6,31,23,49,18,41,3,45,21,32,17,46,9,35,10,38,42,39,25],
-      FIX={r7mq:1,x2kd:2,p9fw:3,h4zt:4,c8nv:5,m3jy:6,w6eb:7,t5ua:8,g2sx:9,k9hr:10,v4lp:'real',n3qa:11,b8xe:12,z5ko:13,f2tj:14,y7wm:15,d4hu:16,s6pz:17,q9cv:18,j3rb:19,e8tk:20,u6dn:21,r4gm:22,h7zq:23,w6nz:24,x2rh:25,x2fd:26,n9hp:27,u3vh:28,a5qj:29,f8fc:30,e9ee:31,a2gg:32,f4km:33,g5fz:34,g8ka:35,n8fe:36,j3mk:37,w2wy:38,z7ck:39,n6sz:40,m4ss:41,z4bj:42,a7pa:43,u8np:44,v2rb:45,z4wg:46,d5rn:47,t7tj:48,r3vn:49};
+      FIX={r7mq:1,x2kd:2,p9fw:3,h4zt:4,c8nv:5,m3jy:6,w6eb:7,t5ua:8,g2sx:9,k9hr:10,v4lp:'real',n3qa:11,b8xe:12,z5ko:13,f2tj:14,y7wm:15,d4hu:16,s6pz:17,q9cv:18,j3rb:19,e8tk:20,u6dn:21,r4gm:22,h7zq:23,w6nz:24,x2rh:25,x2fd:26,n9hp:27,u3vh:28,a5qj:29,f8fc:30,e9ee:31,a2gg:32,f4km:33,g5fz:34,g8ka:35,n8fe:36,j3mk:37,w2wy:38,z7ck:39,n6sz:40,m4ss:41,z4bj:42,a7pa:43,u8np:44,v2rb:45,z4wg:46,d5rn:47,t7tj:48,r3vn:49,k6sw:'album'};
   var q=new URLSearchParams(location.search),k=(q.get('k')||'').toLowerCase(),s=null,m={},g;
   try{localStorage.setItem('zt_t','1');localStorage.removeItem('zt_t');s=localStorage}catch(e){}
   window.__ord=ORDER;if(q.has('reset')){if(s){s.removeItem('zt_map');s.removeItem('zt_found');s.removeItem('zt_half');s.removeItem('zt_alb')}window.__reset=true;return}
   if(s){try{m=JSON.parse(s.getItem('zt_map')||'{}')||{}}catch(e){m={}}}
   if(s&&CODES.indexOf(k)>=0){
     if(!(k in m)){var used=[],nx=null,c,i;for(c in m)used.push(m[c]);for(i=0;i<ORDER.length;i++){if(used.indexOf(ORDER[i])<0){nx=ORDER[i];break}}
-      m[k]=nx===null?'real':nx;try{s.setItem('zt_map',JSON.stringify(m))}catch(e){}}
+      m[k]=nx!==null?nx:used.indexOf('real')<0?'real':'album';try{s.setItem('zt_map',JSON.stringify(m))}catch(e){}}
     g=m[k];
   }else g=FIX[k]||1;
   if(g==='real'){location.replace('./');return}
+  if(g==='album'){try{s.setItem('zt_half','1')}catch(e){}location.replace('album.html');return}
   window.__gag=g;window.__map=s?m:null;
 })();
 </script>
