@@ -248,13 +248,13 @@ const KEY='zt_found',TOTAL=49;
 function found(){try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
 function verdict(id,title,line){
   const mp=window.__map;let n;
-  if(mp)n=Object.values(mp).filter(v=>v!=='real').length;
+  let sp=0;if(mp){const a=Object.values(mp);n=a.filter(v=>typeof v==='number').length;sp=a.length-n}
   else{const f=found();if(!f.includes(id))f.push(id);try{localStorage.setItem(KEY,JSON.stringify(f))}catch(e){}n=f.length}
-  n=Math.min(TOTAL,n);const ALL=TOTAL+1,card=document.createElement('section');card.className='verdict';
+  n=Math.min(TOTAL,n);const ALL=TOTAL+2,card=document.createElement('section');card.className='verdict';
   card.innerHTML=`<p class="h g">${title}</p><p class="t">${line.replace(/ (Пробај друг|(Вистинскиот п|П)одарокот е на друг) QR-\u2060?код\.$/,'')}</p>
-    <div class="tally" role="img" aria-label="Скенирани ${n} од ${ALL} QR-⁠кода">${Array.from({length:ALL},(_,i)=>`<svg viewBox="0 0 40 36"><path d="${HEART}" ${i===ALL-1?'fill="rgba(255,213,138,.12)" stroke="#ffd58a" stroke-width="2.4" stroke-dasharray="3.5 2.5"':i<n?'fill="#ff6fa6"':'fill="none" stroke="rgba(255,213,138,.55)" stroke-width="2"'}/></svg>`).join('')}</div>
-    <p class="vsm">${n>=TOTAL?(mp?`Скенирани QR-⁠кодови: ${n} од ${ALL}. Остана уште само еден, вистинскиот!`:`Ги најде сите ${TOTAL} лажни. Остана уште само вистинскиот!`):`Најдени картички: ${n} од ${ALL}. Вистинскиот подарок е уште скриен…`}</p>
-    <p class="next">Побарај друг QR-⁠код</p>
+    <div class="tally" role="img" aria-label="Најдени ${n+sp} од ${ALL} картичка">${Array.from({length:ALL},(_,i)=>`<svg viewBox="0 0 40 36"><path d="${HEART}" ${i>=TOTAL?i-TOTAL<sp?'fill="#ffd58a"':'fill="rgba(255,213,138,.12)" stroke="#ffd58a" stroke-width="2.4" stroke-dasharray="3.5 2.5"':i<n?'fill="#ff6fa6"':'fill="none" stroke="rgba(255,213,138,.55)" stroke-width="2"'}/></svg>`).join('')}</div>
+    <p class="vsm">${sp>1?'Ги најде сите 51! ♥':sp?'Остана уште само една картичка!':n>=TOTAL?`Најдени картички: ${n} од ${ALL}. Остануваат уште само две, и тие не се шега.`:`Најдени картички: ${n} од ${ALL}. Вистинскиот подарок е уште скриен…`}</p>
+    <p class="next">${sp>1?'Ова веќе го одигра':'Побарај друг QR-⁠код'}</p>
     <button class="btn ghost" type="button">Одиграј ја пак</button>`;
   if(window.RZ)window.RZ(card,n);if(window.VF)window.VF(id,card);st.appendChild(card);$('button',card).onclick=()=>location.reload();S.ding(91);
   setTimeout(()=>card.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'}),300);
@@ -1276,7 +1276,7 @@ const GAGS={1:['Имам торта само за тебе…','Запали г�
   19:['Подарокот едвај те чека…','Отвори го',g19],20:['Подарокот треба малку да се среди…','Среди го',g20],21:['Длабоко вдиши… подарокот доаѓа.','Вдиши',g21],22:['Подарокот е зад една врата…','Оди до вратата',g22],23:['Една мирна слика за тебе…','Погледни ја',g23]};
 if(window.G2)Object.assign(GAGS,window.G2({$,st,S,B19,R,now,osc,nz,hz,wait:waitR,verdict,jolt,rainEmoji,burst,pt}));
 if(window.G3&&window.KT)Object.assign(GAGS,window.G3({$,st,S,B19,R,now,osc,nz,hz,wait:waitR,verdict,jolt,rainEmoji,burst,pt,puffs,GREEN,GREY}));
-if(window.__reset){$('#ih').textContent='Ловот е ресетиран.';$('#go').classList.add('hide');$('.small').textContent='Сите 50 QR-⁠кода се повторно нескенирани. Вистинскиот ќе се отвори последен.'}
+if(window.__reset){$('#ih').textContent='Ловот е ресетиран.';$('#go').classList.add('hide');$('.small').textContent='Сите 51 картичка се повторно нескенирани. Тортата и албумот пак ќе се отворат последни.'}
 const[ih,bt,run]=GAGS[window.__gag]||GAGS[1];
 if(!window.__reset){$('#ih').textContent=ih;$('#go').textContent=bt}
 $('#go').addEventListener('click',()=>{initAudio();S.pop();const[x,y]=pt($('.gift'),.45);sparks(x,y,20);puffs(x,y,24,PINK,{sp:160,up:120,r:[20,40],g:[60,120],life:[1.4,2.2],a:.5});
